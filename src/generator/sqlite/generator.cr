@@ -1,7 +1,8 @@
 class Focus::SQLite::Generator
   def self.from_url(url : String, dest_dir : String, template : Focus::Template) : self
     uri = URI.parse(url)
-    db_name = uri.path.split('/').last.rstrip(".db")
+    base_name = (uri.path.presence || uri.host).not_nil!
+    db_name = base_name.split('/').last.rstrip(".db")
 
     new(
       db: DB.open(url),
