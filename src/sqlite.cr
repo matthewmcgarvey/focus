@@ -12,6 +12,7 @@ module Focus::SQLite
   extend Focus::Dsl::StringFunctions
   extend Focus::Dsl::ConditionalFunctions
   extend Focus::Dsl::WhereHelpers
+  extend Focus::Dsl::WindowFunctions
   extend Focus::SQLite::Dsl::Types
   extend Focus::SQLite::Dsl::TimeFunctions
 

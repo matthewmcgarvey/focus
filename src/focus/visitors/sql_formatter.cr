@@ -231,6 +231,12 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     end
   end
 
+  def visit_expression(expression : Focus::WindowExpression) : Nil
+    expression.inner.not_nil!.accept(self)
+    write "OVER "
+    wrap_in_parens { expression.windows.each(&.accept(self)) }
+  end
+
   def visit_expression(expression : Focus::BoolExpression) : Nil
     expression.inner.try(&.accept(self))
   end
@@ -420,6 +426,14 @@ class Focus::SqlFormatter < Focus::SqlVisitor
 
   def visit_table(table : Focus::SerializableTable) : Nil
     raise "shouldn't get here. implement #{table.class} handling"
+  end
+
+  def visit_window(window : Focus::Window) : Nil
+    if partition_by = window.partition_by
+      write "PARTITION BY "
+      visit_list(partition_by)
+    end
+    window.order_by.try(&.accept(self))
   end
 
   def visit_token(token : Focus::ColumnToken) : Nil
