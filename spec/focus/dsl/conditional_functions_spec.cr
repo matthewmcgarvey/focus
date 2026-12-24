@@ -264,4 +264,36 @@ describe Focus::Dsl::ConditionalFunctions do
       visitor.to_sql.should eq("COALESCE(NULLIF(name, empty), default)")
     end
   end
+
+  describe "#case_when" do
+    it "builds a parameterized CASE expression with multiple branches" do
+      active = Focus::BoolColumn.new("active")
+      expression = TestConditionalFunctions.case_when(
+        active.eq(Focus::BoolLiteral.new(true)),
+        Focus::StringLiteral.new("active")
+      ).when(
+        active.eq(Focus::BoolLiteral.new(false)),
+        Focus::StringLiteral.new("inactive")
+      ).else(Focus::StringLiteral.new("unknown"))
+
+      visitor = Focus::SqlFormatter.new
+      expression.accept(visitor)
+
+      visitor.to_sql.should eq("CASE WHEN (active = ?) THEN ? WHEN (active = ?) THEN ? ELSE ? END")
+      visitor.parameters.should eq([true, "active", false, "inactive", "unknown"])
+    end
+
+    it "allows CASE expressions without an ELSE branch" do
+      expression = TestConditionalFunctions.case_when(
+        Focus::BoolLiteral.new(true),
+        Focus::StringLiteral.new("matched")
+      ).finish
+
+      visitor = Focus::SqlFormatter.new
+      expression.accept(visitor)
+
+      visitor.to_sql.should eq("CASE WHEN ? THEN ? END")
+      visitor.parameters.should eq([true, "matched"])
+    end
+  end
 end

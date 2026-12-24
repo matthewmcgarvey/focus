@@ -209,6 +209,21 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     expression.max.accept(self)
   end
 
+  def visit_expression(expression : Focus::CaseExpression) : Nil
+    write "CASE "
+    expression.branches.each do |condition, result|
+      write "WHEN "
+      condition.accept(self)
+      write "THEN "
+      result.accept(self)
+    end
+    if else_expression = expression.else_expression
+      write "ELSE "
+      else_expression.accept(self)
+    end
+    write "END "
+  end
+
   def visit_expression(expression : Focus::ComplexExpression) : Nil
     write "("
     expression.inner.accept(self)

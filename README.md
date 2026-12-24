@@ -164,7 +164,6 @@ Users.update
 
 ## TODO
 
-- Add `CASE WHEN` expressions
 - Add `EXISTS` and `NOT EXISTS` subqueries
 - Add `FULL OUTER JOIN` and `JOIN ... USING`
 - Add filtered and distinct aggregates (e.g. `COUNT(DISTINCT ...)`, `FILTER (WHERE ...)`)

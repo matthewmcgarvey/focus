@@ -1,4 +1,10 @@
 module Focus::Dsl::ConditionalFunctions
+  # Starts a searched CASE expression. Add further branches with `when` and
+  # finish with `else` or `finish`.
+  def case_when(condition : Focus::BoolExpression, result : Focus::Expression) : Focus::CaseBuilder
+    Focus::CaseBuilder.new(condition, result)
+  end
+
   # coalesce - Returns first non-null value
   def coalesce(first : Focus::IntExpression(T), *rest : Focus::IntExpression(T)) : Focus::IntExpression(T) forall T
     args = [first.as(Focus::Expression)] + rest.to_a.map(&.as(Focus::Expression))
