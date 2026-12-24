@@ -15,7 +15,7 @@ targets:
 dependencies:
   db:
     github: crystal-lang/crystal-db
-    version: ~> 0.14.0
+    version: ~> 0.15.0
   cling:
     github: devnote-dev/cling
 development_dependencies:
@@ -23,6 +23,5 @@ development_dependencies:
     github: crystal-lang/crystal-sqlite3
   pg:
     github: will/crystal-pg
-    branch: master # to support crystal-db v0.14.0
   ameba:
     github: crystal-ameba/ameba
