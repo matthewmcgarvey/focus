@@ -1,3 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+
 create table departments(
   id serial primary key,
   name varchar(128) not null,
@@ -37,6 +39,14 @@ create table airports(
   city varchar(128) not null,
   country varchar(128) not null
 );
+
+create table airport_locations(
+  airport_id int primary key references airports(id),
+  location geometry(Point, 4326) not null
+);
+
+create index airport_locations_location_idx
+  on airport_locations using gist (location);
 
 create table aircrafts(
   id serial primary key,
@@ -146,6 +156,21 @@ insert into airports(code, name, city, country)
 values ('CDG', 'Charles de Gaulle', 'Paris', 'France');
 insert into airports(code, name, city, country)
 values ('SYD', 'Sydney Kingsford Smith', 'Sydney', 'Australia');
+
+insert into airport_locations(airport_id, location)
+select airports.id, ST_SetSRID(ST_MakePoint(coords.longitude, coords.latitude), 4326)
+from airports
+join (
+  values
+    ('SFO', -122.3790::double precision, 37.6213::double precision),
+    ('LAX', -118.4085::double precision, 33.9416::double precision),
+    ('NRT', 140.3929::double precision, 35.7720::double precision),
+    ('JFK', -73.7781::double precision, 40.6413::double precision),
+    ('ORD', -87.9073::double precision, 41.9742::double precision),
+    ('LHR', -0.4543::double precision, 51.4700::double precision),
+    ('CDG', 2.5500::double precision, 49.0097::double precision),
+    ('SYD', 151.1772::double precision, -33.9399::double precision)
+) as coords(code, longitude, latitude) using (code);
 
 insert into aircrafts(tail_number, model, seat_capacity)
 values ('N404FX', 'Airbus A350', 300);
