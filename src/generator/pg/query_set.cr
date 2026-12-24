@@ -82,19 +82,19 @@ class Focus::PG::QuerySet < Focus::QuerySet
       order by
           attr.attnum;
     SQL
-    db.query_all(query, args: [schema_name, table_name]) do |rs|
+    db.query_all(query, args: [schema_name, table_name]) do |result|
       Metadata::Column.new(
-        name: rs.read(String),
-        comment: rs.read(String?),
-        is_primary_key: rs.read(Bool),
-        is_nullable: rs.read(Bool),
-        is_generated: rs.read(Bool),
-        has_default: rs.read(Bool),
+        name: result.read(String),
+        comment: result.read(String?),
+        is_primary_key: result.read(Bool),
+        is_nullable: result.read(Bool),
+        is_generated: result.read(Bool),
+        has_default: result.read(Bool),
         data_type: Metadata::Column::DataType.new(
-          dimensions: rs.read(Int32),
-          kind: rs.read(String),
-          name: rs.read(String),
-          is_unsigned: rs.read(Bool)
+          dimensions: result.read(Int32),
+          kind: result.read(String),
+          name: result.read(String),
+          is_unsigned: result.read(Bool)
         ),
       )
     end

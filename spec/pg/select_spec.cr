@@ -213,9 +213,9 @@ describe "PG Select" do
   it "query with all table columns" do
     query = Departments.select(Departments.columns)
     names = [] of String
-    PG_DATABASE.query_all(query.to_sql) do |rs|
-      rs.read(Int32)
-      names << rs.read(String)
+    PG_DATABASE.query_all(query.to_sql) do |result|
+      result.read(Int32)
+      names << result.read(String)
     end
 
     names.should eq(["tech", "finance"])

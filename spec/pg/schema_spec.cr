@@ -92,18 +92,18 @@ describe "PG Queries with schema" do
 
   context "insert" do
     it "with correct schema" do
-      in_transaction do |db|
+      in_transaction do |conn|
         Products.insert(
           Products.sku,
           Products.name,
           Products.description,
           Products.price,
           Products.quantity
-        ).values("SKU-TEST", "Test Product", "A test product", 9.99, 10).exec(db)
+        ).values("SKU-TEST", "Test Product", "A test product", 9.99, 10).exec(conn)
 
         product = Products.select
           .where(Products.sku.eq(Focus::PG.string("SKU-TEST")))
-          .query_one(db, as: Product)
+          .query_one(conn, as: Product)
 
         product.name.should eq("Test Product")
       end
