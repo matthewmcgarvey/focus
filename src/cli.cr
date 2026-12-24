@@ -1,7 +1,7 @@
 require "cling"
 require "./focus"
-require "./pg"
-require "./sqlite"
+require "./focus/pg"
+require "./focus/sqlite"
 require "./generator/**"
 require "./cli/*"
 

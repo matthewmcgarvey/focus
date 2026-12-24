@@ -1,4 +1,4 @@
-require "../../pg"
+require "../../focus/pg"
 require "../../generator/column_type_mapping"
 require "postgis"
 

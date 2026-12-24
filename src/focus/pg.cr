@@ -1,10 +1,11 @@
+require "../focus"
 require "pg"
 require "uuid"
-require "./pg/*"
-require "./pg/statements/dsl/*"
-require "./pg/statements/*"
-require "./pg/expressions/*"
-require "./pg/dsl/*"
+require "../pg/*"
+require "../pg/statements/dsl/*"
+require "../pg/statements/*"
+require "../pg/expressions/*"
+require "../pg/dsl/*"
 
 module Focus::PG
   extend Focus::Dsl::Aggregation

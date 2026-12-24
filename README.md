@@ -43,13 +43,18 @@ Then install dependencies:
 shards install
 ```
 
-Focus uses Crystal DB for connections and execution. Database drivers are separate dependencies; include the driver matching your application.
+The adapter entrypoint loads Focus and the matching database driver. Add the driver shard as a dependency for the backend you use.
 
-Load Focus and the matching database adapter:
+For SQLite:
 
 ```crystal
-require "focus"
-require "sqlite" # or require "pg"
+require "focus/sqlite"
+```
+
+For PostgreSQL:
+
+```crystal
+require "focus/pg"
 ```
 
 ## Quick start
@@ -57,8 +62,7 @@ require "sqlite" # or require "pg"
 The following example defines a table, creates a small SQLite database, builds a query, and decodes the result into a Crystal struct:
 
 ```crystal
-require "focus"
-require "sqlite"
+require "focus/sqlite"
 
 class UsersTable < Focus::SQLite::Table
   getter id : Focus::IntColumn(Int32)

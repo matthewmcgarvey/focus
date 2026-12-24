@@ -1,5 +1,5 @@
 require "./src/focus"
-require "./src/sqlite"
+require "./src/focus/sqlite"
 require "./src/generator/**"
 
 db = DB.open("sqlite3://foo.db")

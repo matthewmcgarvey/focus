@@ -1,5 +1,5 @@
 require "../spec_helper"
-require "../../src/pg"
+require "../../src/focus/pg"
 require "../../src/generator/metadata/*"
 require "../../src/generator/column_type_mapping"
 require "../../src/generator/templates/table_template"

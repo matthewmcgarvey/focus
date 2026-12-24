@@ -287,8 +287,8 @@ spec/
 | `Focus::Queryable` | `src/focus/queryable.cr` | Module with query methods |
 | `Focus::ReadableTable` | `src/focus/readable_table.cr` | Module with join methods |
 | `Focus::SqlFormatter` | `src/focus/visitors/sql_formatter.cr` | Main SQL visitor |
-| `Focus::SQLite` | `src/sqlite.cr` | SQLite module with DSL methods |
-| `Focus::PG` | `src/pg.cr` | PostgreSQL module with DSL methods |
+| `Focus::SQLite` | `src/focus/sqlite.cr` | SQLite module with DSL methods |
+| `Focus::PG` | `src/focus/pg.cr` | PostgreSQL module with DSL methods |
 
 ## Code Style Guidelines
 
