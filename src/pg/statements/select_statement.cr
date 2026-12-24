@@ -1,6 +1,6 @@
 class Focus::PG::SelectStatement < Focus::SelectStatement
   include Focus::PG::Statement
-  include Focus::PG::Statements::Dsl::SetOperators
+  include Focus::Dsl::SetOperators
 
   property for_clause : Focus::ForClause?
 
@@ -21,5 +21,9 @@ class Focus::PG::SelectStatement < Focus::SelectStatement
 
   def ordered_clauses : Array(Focus::Clause)
     super + [for_clause].compact
+  end
+
+  private def build_set_statement(operator : Focus::SetStatement::SetOperator, rhs : Focus::SelectStatement) : Focus::SetStatement
+    Focus::PG::SetStatement.new(operator, self, rhs)
   end
 end

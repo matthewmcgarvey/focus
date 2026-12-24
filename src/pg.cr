@@ -15,6 +15,7 @@ module Focus::PG
   extend Focus::Dsl::ConditionalFunctions
   extend Focus::Dsl::WhereHelpers
   extend Focus::Dsl::WindowFunctions
+  extend Focus::Dsl::TimeFunctions
   extend Focus::PG::Dsl::Types
   extend Focus::PG::Dsl::ArrayTypes
   extend Focus::PG::Dsl::TimeFunctions

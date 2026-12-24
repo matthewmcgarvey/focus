@@ -1,25 +1,25 @@
-module Focus::SQLite::Statements::Dsl::SetOperators
+module Focus::Dsl::SetOperators
   def union(rhs : Focus::SelectStatement) : Focus::SetStatement
-    Focus::SQLite::SetStatement.new(:union, self, rhs)
+    build_set_statement(:union, rhs)
   end
 
   def union_all(rhs : Focus::SelectStatement) : Focus::SetStatement
-    Focus::SQLite::SetStatement.new(:union_all, self, rhs)
+    build_set_statement(:union_all, rhs)
   end
 
   def intersect(rhs : Focus::SelectStatement) : Focus::SetStatement
-    Focus::SQLite::SetStatement.new(:intersect, self, rhs)
+    build_set_statement(:intersect, rhs)
   end
 
   def intersect_all(rhs : Focus::SelectStatement) : Focus::SetStatement
-    Focus::SQLite::SetStatement.new(:intersect_all, self, rhs)
+    build_set_statement(:intersect_all, rhs)
   end
 
   def except(rhs : Focus::SelectStatement) : Focus::SetStatement
-    Focus::SQLite::SetStatement.new(:except, self, rhs)
+    build_set_statement(:except, rhs)
   end
 
   def except_all(rhs : Focus::SelectStatement) : Focus::SetStatement
-    Focus::SQLite::SetStatement.new(:except_all, self, rhs)
+    build_set_statement(:except_all, rhs)
   end
 end
