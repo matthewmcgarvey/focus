@@ -13,15 +13,17 @@ targets:
     main: src/cli.cr
 
 dependencies:
+  cling:
+    github: devnote-dev/cling
   db:
     github: crystal-lang/crystal-db
     version: ~> 0.15.0
-  cling:
-    github: devnote-dev/cling
 development_dependencies:
-  sqlite3:
-    github: crystal-lang/crystal-sqlite3
-  pg:
-    github: will/crystal-pg
   ameba:
     github: crystal-ameba/ameba
+  pg:
+    github: will/crystal-pg
+  postgis:
+    github: jgaskins/postgis
+  sqlite3:
+    github: crystal-lang/crystal-sqlite3
