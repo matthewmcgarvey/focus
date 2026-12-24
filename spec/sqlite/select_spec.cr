@@ -36,6 +36,19 @@ describe "SQLite Select" do
     result2.should eq(3)
   end
 
+  it "supports distinct and filtered aggregates" do
+    query = Employees.select(
+      Focus::SQLite.count(
+        Employees.department_id,
+        distinct: true,
+        filter: Employees.salary.greater_than(Focus::SQLite.int32(60))
+      )
+    )
+
+    query.to_sql.should eq("SELECT COUNT(DISTINCT employees.department_id) FILTER (WHERE employees.salary > ?) FROM employees")
+    query.query_one(SQLITE_DATABASE, as: Int32).should eq(2)
+  end
+
   it "query_all returns all matching rows" do
     stmt1 = Employees.select(Employees.id, Employees.name)
     result1 = stmt1.query_all(SQLITE_DATABASE, as: {id: Int32, name: String})

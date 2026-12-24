@@ -37,6 +37,19 @@ describe "PG Select" do
     result2.should eq(3)
   end
 
+  it "supports distinct and filtered aggregates" do
+    query = Employees.select(
+      Focus::PG.count(
+        Employees.department_id,
+        distinct: true,
+        filter: Employees.salary.greater_than(Focus::PG.int64(60))
+      )
+    )
+
+    query.to_sql.should eq("SELECT COUNT(DISTINCT employees.department_id) FILTER (WHERE employees.salary > $1) FROM employees")
+    query.query_one(PG_DATABASE, as: Int64).should eq(2_i64)
+  end
+
   it "query_all returns all matching rows" do
     stmt1 = Employees.select(Employees.id, Employees.name)
     result1 = stmt1.query_all(PG_DATABASE, as: {id: Int32, name: String})

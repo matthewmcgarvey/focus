@@ -308,7 +308,17 @@ class Focus::SqlFormatter < Focus::SqlVisitor
 
   def visit_expression(expression : Focus::AggregateExpression) : Nil
     write expression.type.to_s
-    wrap_in_parens { expression.argument.accept(self) }
+    wrap_in_parens do
+      write "DISTINCT " if expression.distinct?
+      expression.argument.accept(self)
+    end
+    if filter = expression.filter
+      write "FILTER "
+      wrap_in_parens do
+        write "WHERE "
+        render_unwrapped(filter)
+      end
+    end
   end
 
   def visit_expression(expression : Focus::FunctionExpression) : Nil
