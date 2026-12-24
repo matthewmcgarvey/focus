@@ -42,6 +42,10 @@ module Focus::PG
     Focus::PG::WithStatement.new(ctes.to_a)
   end
 
+  def self.with_recursive(*ctes : Focus::CommonTableExpression) : Focus::PG::WithStatement
+    Focus::PG::WithStatement.new(ctes.to_a, recursive: true)
+  end
+
   def self.cast(expression : Focus::Expression) : Focus::PG::CastExpression
     Focus::PG::CastExpression.new(expression)
   end

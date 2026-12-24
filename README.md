@@ -164,7 +164,6 @@ Users.update
 
 ## TODO
 
-- Add recursive CTE support
 - Add window frame clauses (`ROWS`, `RANGE`, `GROUPS`)
 - Add `LATERAL` joins and table-valued functions
 - Add keyset pagination helpers

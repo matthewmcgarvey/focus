@@ -1,8 +1,9 @@
 abstract class Focus::WithStatement < Focus::Statement
   getter ctes : Array(Focus::CommonTableExpression)
   getter primary_statement : Focus::Statement?
+  getter? recursive : Bool
 
-  def initialize(@ctes : Array(Focus::CommonTableExpression))
+  def initialize(@ctes : Array(Focus::CommonTableExpression), @recursive : Bool = false)
   end
 
   def statement(stmt : Focus::Statement) : self

@@ -18,7 +18,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
 
   def visit_statement(statement : Focus::WithStatement) : Nil
     self.statement_type = statement.statement_type
-    write "WITH "
+    write statement.recursive? ? "WITH RECURSIVE " : "WITH "
     visit_list statement.ctes
     statement.primary_statement.try(&.accept(self))
   end

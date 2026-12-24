@@ -20,4 +20,24 @@ describe "common table expressions" do
     results = query.query_all(SQLITE_DATABASE, {String, String})
     results.should eq([{"marry", "vince"}, {"penny", "tom"}])
   end
+
+  it "supports recursive CTEs" do
+    roots = Employees.select(Employees.id).where(Employees.manager_id.is_null)
+    employee_tree_ref = roots.as_cte("employee_tree")
+    recursive_step = Employees.select(Employees.id).from(
+      Employees.join(
+        employee_tree_ref,
+        on: Employees.manager_id.eq(Employees.id.from(employee_tree_ref))
+      )
+    )
+    employee_tree = roots.union_all(recursive_step).as_cte("employee_tree")
+    query = Focus::SQLite.with_recursive(employee_tree).statement(
+      employee_tree.select(Focus::SQLite.count)
+    )
+
+    query.to_sql.should eq(
+      "WITH RECURSIVE employee_tree AS (SELECT employees.id FROM employees WHERE employees.manager_id IS NULL UNION ALL SELECT employees.id FROM employees INNER JOIN employee_tree ON employees.manager_id = employee_tree.id) SELECT COUNT(*) FROM employee_tree"
+    )
+    query.query_one(SQLITE_DATABASE, as: Int32).should eq(4)
+  end
 end
