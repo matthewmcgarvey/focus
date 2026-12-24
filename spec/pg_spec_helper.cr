@@ -1,8 +1,8 @@
 require "./spec_helper"
 require "../src/pg"
 require "../src/pg/extensions/postgis"
-require "./pg/gen/test/public/**"
-require "./pg/gen/test/inventory/**"
+require "./fixtures/pg/gen/test/public/**"
+require "./fixtures/pg/gen/test/inventory/**"
 
 include Gen::Test::Public::Tables
 include Gen::Test::Public::Views

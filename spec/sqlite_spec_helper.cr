@@ -1,6 +1,6 @@
 require "./spec_helper"
 require "../src/sqlite"
-require "./sqlite/gen/test/**"
+require "./fixtures/sqlite/gen/test/**"
 
 include Gen::Test::Tables
 include Gen::Test::Views

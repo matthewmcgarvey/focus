@@ -12,11 +12,11 @@ test-sqlite:
 	crystal spec spec/sqlite/
 
 gen-pg:
-	crystal run spec/support/cli_postgis.cr -- run -s postgres -d postgres://postgres:postgres@localhost:5432/test -o spec/pg/gen/
-	crystal run spec/support/cli_postgis.cr -- run -s postgres -d postgres://postgres:postgres@localhost:5432/test -o spec/pg/gen/ --schema=inventory
+	crystal run spec/support/cli_postgis.cr -- run -s postgres -d postgres://postgres:postgres@localhost:5432/test -o spec/fixtures/pg/gen/
+	crystal run spec/support/cli_postgis.cr -- run -s postgres -d postgres://postgres:postgres@localhost:5432/test -o spec/fixtures/pg/gen/ --schema=inventory
 
 gen-sqlite:
-	crystal run src/cli.cr -- run -s sqlite -d sqlite3://spec/support/test.db -o spec/sqlite/gen/
+	crystal run src/cli.cr -- run -s sqlite -d sqlite3://spec/support/test.db -o spec/fixtures/sqlite/gen/
 
 gen-all: gen-pg gen-sqlite
 
