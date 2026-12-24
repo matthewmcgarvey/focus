@@ -20,6 +20,7 @@ module Focus::PG
   extend Focus::Dsl::TableFunctions
   extend Focus::PG::Dsl::Types
   extend Focus::PG::Dsl::ArrayTypes
+  extend Focus::PG::Dsl::ArrayFunctions
   extend Focus::PG::Dsl::TimeFunctions
   extend Focus::PG::Dsl::UuidFunctions
   extend Focus::PG::Dsl::AdvisoryLockFunctions
