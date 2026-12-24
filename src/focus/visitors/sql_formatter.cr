@@ -232,7 +232,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
   end
 
   def visit_expression(expression : Focus::WindowExpression) : Nil
-    expression.inner.not_nil!.accept(self)
+    expression.inner.accept(self)
     write "OVER "
     wrap_in_parens { expression.windows.each(&.accept(self)) }
   end
