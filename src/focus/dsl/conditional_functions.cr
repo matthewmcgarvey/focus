@@ -1,4 +1,20 @@
 module Focus::Dsl::ConditionalFunctions
+  def exists(statement : Focus::SelectStatement) : Focus::BoolExpression
+    expression = Focus::PrefixOperatorExpression.new(
+      "EXISTS",
+      Focus::StatementExpression.new(statement)
+    )
+    Focus::BoolExpression.new(expression)
+  end
+
+  def not_exists(statement : Focus::SelectStatement) : Focus::BoolExpression
+    expression = Focus::PrefixOperatorExpression.new(
+      "NOT EXISTS",
+      Focus::StatementExpression.new(statement)
+    )
+    Focus::BoolExpression.new(expression)
+  end
+
   # Starts a searched CASE expression. Add further branches with `when` and
   # finish with `else` or `finish`.
   def case_when(condition : Focus::BoolExpression, result : Focus::Expression) : Focus::CaseBuilder
