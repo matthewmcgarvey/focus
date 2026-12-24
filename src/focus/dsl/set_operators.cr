@@ -11,15 +11,7 @@ module Focus::Dsl::SetOperators
     build_set_statement(:intersect, rhs)
   end
 
-  def intersect_all(rhs : Focus::SelectStatement) : Focus::SetStatement
-    build_set_statement(:intersect_all, rhs)
-  end
-
   def except(rhs : Focus::SelectStatement) : Focus::SetStatement
     build_set_statement(:except, rhs)
-  end
-
-  def except_all(rhs : Focus::SelectStatement) : Focus::SetStatement
-    build_set_statement(:except_all, rhs)
   end
 end

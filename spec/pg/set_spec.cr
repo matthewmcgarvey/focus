@@ -76,6 +76,20 @@ describe Focus::PG::SetStatement do
     end
   end
 
+  context "#intersect_all" do
+    it "works" do
+      query = Departments.select(Departments.name)
+        .intersect_all(Departments.select(Departments.name))
+      query.to_sql.should eq(formatted(<<-SQL))
+        SELECT departments.name FROM departments
+        INTERSECT ALL
+        SELECT departments.name FROM departments
+      SQL
+      names = query.query_all(PG_DATABASE, as: String)
+      names.sort.should eq(["tech", "finance"].sort)
+    end
+  end
+
   context "#except" do
     it "works" do
       query = Employees.select(Employees.id)
@@ -95,6 +109,19 @@ describe Focus::PG::SetStatement do
       SQL
       ids = query.query_all(PG_DATABASE, as: Int32)
       ids.should eq([1])
+    end
+  end
+
+  context "#except_all" do
+    it "works" do
+      query = Departments.select(Departments.name)
+        .except_all(Departments.select(Departments.name))
+      query.to_sql.should eq(formatted(<<-SQL))
+        SELECT departments.name FROM departments
+        EXCEPT ALL
+        SELECT departments.name FROM departments
+      SQL
+      query.query_all(PG_DATABASE, as: String).should be_empty
     end
   end
 end
