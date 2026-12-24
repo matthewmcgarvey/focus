@@ -19,5 +19,6 @@ class Focus::JoinTable
   def initialize(@lhs, @rhs, @join_type, @condition, @using_columns = nil)
     raise ArgumentError.new("a join cannot have both ON and USING") if condition && using_columns
     raise ArgumentError.new("USING requires at least one column") if using_columns.try(&.empty?)
+    raise ArgumentError.new("CROSS JOIN cannot have an ON condition") if join_type.cross? && condition
   end
 end

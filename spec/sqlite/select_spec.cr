@@ -134,10 +134,13 @@ describe "SQLite Select" do
 
   it "cross joins tables" do
     stmt = Focus::SQLite.select.from(
-      Employees.cross_join(Departments, on: Employees.department_id.eq(Departments.id))
+      Employees.cross_join(Departments)
     )
 
-    stmt.to_sql.should eq("SELECT * FROM employees CROSS JOIN departments ON employees.department_id = departments.id")
+    stmt.to_sql.should eq("SELECT * FROM employees CROSS JOIN departments")
+
+    count_query = Focus::SQLite.select(Focus::SQLite.count).from(Employees.cross_join(Departments))
+    count_query.query_one(SQLITE_DATABASE, as: Int32).should eq(8)
   end
 
   it "inner joins tables" do

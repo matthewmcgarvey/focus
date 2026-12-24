@@ -45,12 +45,12 @@ module Focus::ReadableTable
     build_join_using(right, Focus::JoinTable::JoinType::FULL, columns.to_a.select(Focus::Column))
   end
 
-  def cross_join(right : Focus::ReadableTable, on : Focus::BoolExpression? = nil) : Focus::JoinTable
+  def cross_join(right : Focus::ReadableTable) : Focus::JoinTable
     Focus::JoinTable.new(
       lhs: self,
       rhs: right,
       join_type: Focus::JoinTable::JoinType::CROSS,
-      condition: on
+      condition: nil
     )
   end
 

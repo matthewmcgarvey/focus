@@ -143,10 +143,13 @@ describe "PG Select" do
 
   it "cross joins tables" do
     stmt = Focus::PG.select.from(
-      Employees.cross_join(Departments, on: Employees.department_id.eq(Departments.id))
+      Employees.cross_join(Departments)
     )
 
-    stmt.to_sql.should eq("SELECT * FROM employees CROSS JOIN departments ON employees.department_id = departments.id")
+    stmt.to_sql.should eq("SELECT * FROM employees CROSS JOIN departments")
+
+    count_query = Focus::PG.select(Focus::PG.count).from(Employees.cross_join(Departments))
+    count_query.query_one(PG_DATABASE, as: Int64).should eq(8_i64)
   end
 
   it "inner joins tables" do
