@@ -164,9 +164,7 @@ Users.update
 
 ## TODO
 
-- window expressions (`COUNT(...) OVER ...`)
 - Custom data types (i.e. postgis)
-- row_number() pg function
 
 ## Contributing
 
