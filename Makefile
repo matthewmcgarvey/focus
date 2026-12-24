@@ -3,7 +3,7 @@
 test: test-focus test-sqlite test-pg
 
 test-focus:
-	crystal spec spec/focus/
+	crystal spec spec/focus/ spec/generator/
 
 test-pg:
 	crystal spec spec/pg/
