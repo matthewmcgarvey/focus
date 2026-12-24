@@ -1,4 +1,6 @@
 class Focus::BoolExpression < Focus::Expression
+  include Focus::ExpressionEquality(Focus::BoolExpression)
+
   getter inner : Focus::Expression?
 
   def initialize(@inner : Focus::Expression? = nil)
@@ -10,24 +12,6 @@ class Focus::BoolExpression < Focus::Expression
 
   def or(rhs : Focus::BoolExpression) : Focus::BoolExpression
     binary_op("OR", rhs)
-  end
-
-  def eq(rhs : Focus::BoolExpression) : Focus::BoolExpression
-    _eq(rhs)
-  end
-
-  def not_eq(rhs : Focus::BoolExpression) : Focus::BoolExpression
-    _not_eq(rhs)
-  end
-
-  # ameba:disable Naming/PredicateName
-  def is_distinct_from(rhs : Focus::BoolExpression) : Focus::BoolExpression
-    _is_distinct_from(rhs)
-  end
-
-  # ameba:disable Naming/PredicateName
-  def is_not_distinct_from(rhs : Focus::BoolExpression) : Focus::BoolExpression
-    _is_not_distinct_from(rhs)
   end
 
   # ameba:disable Naming/PredicateName

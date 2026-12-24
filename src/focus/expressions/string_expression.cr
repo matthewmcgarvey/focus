@@ -1,4 +1,6 @@
 class Focus::StringExpression < Focus::Expression
+  include Focus::ExpressionComparisons(Focus::StringExpression)
+
   def self.new_string_func(func_name : String, *expressions : Focus::Expression) : StringExpression
     func = Focus::FunctionExpression.new(func_name, expressions.to_a.map(&.as(Focus::Expression)))
     Focus::StringExpression.new(func)
@@ -7,48 +9,6 @@ class Focus::StringExpression < Focus::Expression
   getter inner : Focus::Expression?
 
   def initialize(@inner : Focus::Expression? = nil)
-  end
-
-  def eq(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _eq(rhs)
-  end
-
-  def not_eq(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _not_eq(rhs)
-  end
-
-  # ameba:disable Naming/PredicateName
-  def is_distinct_from(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _is_distinct_from(rhs)
-  end
-
-  # ameba:disable Naming/PredicateName
-  def is_not_distinct_from(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _is_not_distinct_from(rhs)
-  end
-
-  def less_than(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _less_than(rhs)
-  end
-
-  def less_than_eq(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _less_than_eq(rhs)
-  end
-
-  def greater_than(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _greatter_than(rhs)
-  end
-
-  def greater_than_eq(rhs : Focus::StringExpression) : Focus::BoolExpression
-    _greater_than_eq(rhs)
-  end
-
-  def between(min : Focus::StringExpression, max : Focus::StringExpression) : Focus::BoolExpression
-    _between(min, max, negated: false)
-  end
-
-  def not_between(min : Focus::StringExpression, max : Focus::StringExpression) : Focus::BoolExpression
-    _between(min, max, negated: true)
   end
 
   # arg type is Focus::Expression because the database will automatically cast the types to string
