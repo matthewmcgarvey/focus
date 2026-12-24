@@ -1,6 +1,30 @@
 class Focus::PG::Table < Focus::Table
   getter dialect : Focus::Dialect = Focus::PG::Dialect.new
 
+  def xmin : Focus::PG::XidColumn
+    Focus::PG::XidColumn.new("xmin", system_column_table_name)
+  end
+
+  def xmax : Focus::PG::XidColumn
+    Focus::PG::XidColumn.new("xmax", system_column_table_name)
+  end
+
+  def cmin : Focus::PG::CidColumn
+    Focus::PG::CidColumn.new("cmin", system_column_table_name)
+  end
+
+  def cmax : Focus::PG::CidColumn
+    Focus::PG::CidColumn.new("cmax", system_column_table_name)
+  end
+
+  def ctid : Focus::PG::TidColumn
+    Focus::PG::TidColumn.new("ctid", system_column_table_name)
+  end
+
+  def tableoid : Focus::PG::OidColumn
+    Focus::PG::OidColumn.new("tableoid", system_column_table_name)
+  end
+
   def insert(*columns : Focus::Column) : Focus::PG::InsertStatement
     column_names = columns.map { |column| Focus::ColumnToken.new(column.as(Focus::Column).column_name) }
     expr = Focus::InsertClause.new(self, column_names.to_a)
@@ -15,5 +39,9 @@ class Focus::PG::Table < Focus::Table
   def delete : Focus::PG::DeleteStatement
     delete_clause = Focus::DeleteClause.new(self)
     Focus::PG::DeleteStatement.new(delete_clause)
+  end
+
+  private def system_column_table_name : String
+    table_alias || table_name
   end
 end
