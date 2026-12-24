@@ -164,7 +164,14 @@ Users.update
 
 ## TODO
 
-- Custom data types (i.e. postgis)
+- Add `CASE WHEN` expressions
+- Add `EXISTS` and `NOT EXISTS` subqueries
+- Add `FULL OUTER JOIN` and `JOIN ... USING`
+- Add filtered and distinct aggregates (e.g. `COUNT(DISTINCT ...)`, `FILTER (WHERE ...)`)
+- Add recursive CTE support
+- Add window frame clauses (`ROWS`, `RANGE`, `GROUPS`)
+- Add `LATERAL` joins and table-valued functions
+- Add keyset pagination helpers
 
 ## Contributing
 
