@@ -415,12 +415,17 @@ class Focus::SqlFormatter < Focus::SqlVisitor
       write "LEFT JOIN "
     when Focus::JoinTable::JoinType::RIGHT
       write "RIGHT JOIN "
+    when Focus::JoinTable::JoinType::FULL
+      write "FULL OUTER JOIN "
     when Focus::JoinTable::JoinType::CROSS
       write "CROSS JOIN "
     end
 
     table.rhs.accept(self)
-    if condition = table.condition
+    if using_columns = table.using_columns
+      write "USING "
+      wrap_in_parens { visit_list(using_columns) }
+    elsif condition = table.condition
       write "ON "
       render_unwrapped(condition)
     end

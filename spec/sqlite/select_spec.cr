@@ -151,6 +151,29 @@ describe "SQLite Select" do
     stmt.to_sql.should eq("SELECT * FROM employees RIGHT JOIN departments ON employees.department_id = departments.id")
   end
 
+  it "supports full outer joins and joins using shared columns" do
+    full_join = Employees.full_join(Departments, on: Employees.department_id.eq(Departments.id))
+    full_join_query = Focus::SQLite.select(Focus::SQLite.count).from(full_join)
+    full_join_query.to_sql.should eq("SELECT COUNT(*) FROM employees FULL OUTER JOIN departments ON employees.department_id = departments.id")
+    full_join_query.query_one(SQLITE_DATABASE, as: Int32).should eq(4)
+
+    inner_using = Employees.join_using(Departments, Employees.id)
+    Focus::SQLite.select.from(inner_using).to_sql.should eq("SELECT * FROM employees INNER JOIN departments USING (id)")
+    Focus::SQLite.select(Focus::SQLite.count).from(inner_using)
+      .query_one(SQLITE_DATABASE, as: Int32).should eq(2)
+
+    left_using = Employees.left_join_using(Departments, Employees.id)
+    Focus::SQLite.select.from(left_using).to_sql.should eq("SELECT * FROM employees LEFT JOIN departments USING (id)")
+
+    right_using = Employees.right_join_using(Departments, Employees.id)
+    Focus::SQLite.select.from(right_using).to_sql.should eq("SELECT * FROM employees RIGHT JOIN departments USING (id)")
+
+    full_using = Employees.full_join_using(Departments, Employees.id)
+    full_using_query = Focus::SQLite.select(Focus::SQLite.count).from(full_using)
+    full_using_query.to_sql.should eq("SELECT COUNT(*) FROM employees FULL OUTER JOIN departments USING (id)")
+    full_using_query.query_one(SQLITE_DATABASE, as: Int32).should eq(4)
+  end
+
   it "uses subselect in where clause" do
     subquery = Employees.select(Employees.department_id).where(Employees.salary.greater_than(Focus::SQLite.int32(90)))
 

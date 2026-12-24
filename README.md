@@ -164,7 +164,6 @@ Users.update
 
 ## TODO
 
-- Add `FULL OUTER JOIN` and `JOIN ... USING`
 - Add filtered and distinct aggregates (e.g. `COUNT(DISTINCT ...)`, `FILTER (WHERE ...)`)
 - Add recursive CTE support
 - Add window frame clauses (`ROWS`, `RANGE`, `GROUPS`)
