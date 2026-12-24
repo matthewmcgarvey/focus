@@ -22,12 +22,8 @@ describe Focus::PG::PostGIS do
   end
 
   it "queries airport locations through the generated table" do
-    x = Focus::FloatExpression(Float64).new(
-      Focus::FunctionExpression.new("ST_X", [AirportLocations.location] of Focus::Expression)
-    )
-    y = Focus::FloatExpression(Float64).new(
-      Focus::FunctionExpression.new("ST_Y", [AirportLocations.location] of Focus::Expression)
-    )
+    x = Focus::PG::PostGIS.st_x(AirportLocations.location)
+    y = Focus::PG::PostGIS.st_y(AirportLocations.location)
     query = AirportLocations.select(AirportLocations.airport_id, x, y)
       .where(AirportLocations.airport_id.eq(Focus::PG.int32(1)))
 
@@ -45,10 +41,7 @@ describe Focus::PG::PostGIS do
 
   it "updates an airport location through the generated table" do
     in_transaction do |connection|
-      geometry = Focus::FunctionExpression.new(
-        "ST_GeomFromText",
-        [Focus::PG.string("POINT(-73.99 40.7)"), Focus::PG.int32(4326)] of Focus::Expression
-      )
+      geometry = Focus::PG::PostGIS.st_geom_from_text(Focus::PG.string("POINT(-73.99 40.7)"), Focus::PG.int32(4326))
       update = AirportLocations.update
         .set(AirportLocations.location, geometry)
         .where(AirportLocations.airport_id.eq(Focus::PG.int32(1)))
@@ -63,5 +56,31 @@ describe Focus::PG::PostGIS do
       (result.x + 73.99).abs.should be < 0.000001
       (result.y - 40.7).abs.should be < 0.000001
     end
+  end
+
+  it "builds geometry and geography expressions" do
+    geometry = Focus::PG::PostGIS.st_set_srid(
+      Focus::PG::PostGIS.st_make_point(Focus::PG.float64(-122.379), Focus::PG.float64(37.6213)),
+      Focus::PG.int32(4326)
+    )
+    geography = Focus::PG::PostGIS.st_geog_from_text(
+      Focus::PG.string("SRID=4326;POINT(-122.379 37.6213)")
+    )
+    query = Focus::PG.select(
+      Focus::PG::PostGIS.st_as_text(geometry),
+      Focus::PG::PostGIS.st_distance(geometry, geometry),
+      Focus::PG::PostGIS.st_intersects(geometry, geometry),
+      Focus::PG::PostGIS.st_as_text(geography),
+      Focus::PG::PostGIS.st_distance(geography, geography),
+      Focus::PG::PostGIS.st_intersects(geography, geography)
+    )
+
+    result = query.query_one(PG_DATABASE, as: {String, Float64, Bool, String, Float64, Bool})
+    result[0].should eq("POINT(-122.379 37.6213)")
+    result[1].should eq(0.0)
+    result[2].should be_true
+    result[3].should eq("POINT(-122.379 37.6213)")
+    result[4].should eq(0.0)
+    result[5].should be_true
   end
 end
