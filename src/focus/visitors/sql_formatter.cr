@@ -10,6 +10,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     LOCK_STMT_TYPE
     UNLOCK_STMT_TYPE
     WITH_STMT_TYPE
+    EXPLAIN_STMT_TYPE
   end
 
   private property statement_type : StatementType?
@@ -21,6 +22,12 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     write statement.recursive? ? "WITH RECURSIVE " : "WITH "
     visit_list statement.ctes
     statement.primary_statement.try(&.accept(self))
+  end
+
+  def visit_statement(statement : Focus::ExplainStatement) : Nil
+    self.statement_type = statement.statement_type
+    write "#{statement.explain_prefix} "
+    statement.statement.accept(self)
   end
 
   def visit_statement(statement : Focus::SetStatement) : Nil

@@ -9,6 +9,7 @@ Table definitions are query-building metadata, separate from the Crystal structs
 - `SELECT`, `INSERT`, `UPDATE`, and `DELETE`
 - Joins, subqueries, set operations, and common table expressions, including recursive CTEs
 - Aggregates, filtered and distinct aggregates, and window functions with frame clauses
+- Query-plan inspection with PostgreSQL and SQLite `EXPLAIN` support
 - PostgreSQL-specific features such as arrays, JSONB, and row locks; `RETURNING` is available on supported backends
 - Optional PostGIS integration through [`jgaskins/postgis`](https://github.com/jgaskins/postgis) for geometry/geography expressions and decoding
 - Schema-based table code generation
