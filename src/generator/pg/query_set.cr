@@ -22,7 +22,7 @@ class Focus::PG::QuerySet < Focus::QuerySet
 
     table_names_and_comments = db.query_all(query, args: [schema_name, table_type.to_sql], as: {String, String?})
     tables = table_names_and_comments.map { |(table_name, comment)| Metadata::Table.new(table_name, comment).as(Metadata::Table) }
-    tables.concat(get_materialized_views(schema_name))
+    tables.concat(get_materialized_views(schema_name)) if table_type.view_table?
 
     tables.each do |table|
       table.columns = get_table_columns_metadata(db, schema_name, table.name)
