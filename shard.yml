@@ -4,7 +4,7 @@ version: 0.1.0
 authors:
   - matthewmcgarvey <matthewmcgarvey14@gmail.com>
 
-crystal: 1.18.0
+crystal: 1.22.0
 
 license: MIT
 
@@ -15,7 +15,7 @@ targets:
 dependencies:
   db:
     github: crystal-lang/crystal-db
-    version: ~> 0.13.0
+    version: ~> 0.14.0
   cling:
     github: devnote-dev/cling
 development_dependencies:
@@ -23,6 +23,6 @@ development_dependencies:
     github: crystal-lang/crystal-sqlite3
   pg:
     github: will/crystal-pg
-    version: 0.29.0
+    branch: master # to support crystal-db v0.14.0
   ameba:
     github: crystal-ameba/ameba

@@ -165,8 +165,8 @@ Users.update
 ## TODO
 
 - window expressions (`COUNT(...) OVER ...`)
-- DISTINCT ON multiple columns
 - Custom data types (i.e. postgis)
+- row_number() pg function
 
 ## Contributing
 
