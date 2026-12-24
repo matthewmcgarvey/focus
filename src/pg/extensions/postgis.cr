@@ -46,7 +46,52 @@ module Focus::PG::PostGIS
     end
   end
 
+  class GeometryLiteral < GeometryExpression
+    getter value : ::PostGIS::Geometry
+    getter srid : UInt32?
+
+    def initialize(@value : ::PostGIS::Geometry, @srid : UInt32? = nil)
+      parameters = [Focus::StringLiteral.new(value.to_wkt)] of Focus::Expression
+      parameters << Focus::IntLiteral(Int32).new(srid.to_i32) if srid
+      super(Focus::FunctionExpression.new("ST_GeomFromText", parameters))
+    end
+  end
+
+  class GeographyLiteral < GeographyExpression
+    getter value : ::PostGIS::Geometry
+    getter srid : UInt32?
+
+    def initialize(@value : ::PostGIS::Geometry, @srid : UInt32? = nil)
+      wkt = srid ? "SRID=#{srid};#{value.to_wkt}" : value.to_wkt
+      super(Focus::FunctionExpression.new("ST_GeogFromText", [Focus::StringLiteral.new(wkt)] of Focus::Expression))
+    end
+  end
+
   module Dsl
+    def geometry(value : ::PostGIS::Point2D) : GeometryLiteral
+      GeometryLiteral.new(value, value.srid)
+    end
+
+    def geometry(value : ::PostGIS::Point3D) : GeometryLiteral
+      GeometryLiteral.new(value, value.srid)
+    end
+
+    def geometry(value : ::PostGIS::Geometry, srid : UInt32? = nil) : GeometryLiteral
+      GeometryLiteral.new(value, srid)
+    end
+
+    def geography(value : ::PostGIS::Point2D) : GeographyLiteral
+      GeographyLiteral.new(value, value.srid)
+    end
+
+    def geography(value : ::PostGIS::Point3D) : GeographyLiteral
+      GeographyLiteral.new(value, value.srid)
+    end
+
+    def geography(value : ::PostGIS::Geometry, srid : UInt32? = nil) : GeographyLiteral
+      GeographyLiteral.new(value, srid)
+    end
+
     def st_geom_from_text(wkt : Focus::StringExpression) : GeometryExpression
       function = Focus::FunctionExpression.new("ST_GeomFromText", [wkt] of Focus::Expression)
       GeometryExpression.new(function)
