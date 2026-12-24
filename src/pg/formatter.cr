@@ -14,6 +14,15 @@ class Focus::PG::Formatter < Focus::SqlFormatter
     expression.inner.try(&.accept(self))
   end
 
+  def visit_expression(expression : Focus::PG::ArrayAccessExpression) : Nil
+    wrap_in_parens { expression.array.accept(self) }
+    remove_last_blank
+    write "["
+    expression.index.accept(self)
+    remove_last_blank
+    write "] "
+  end
+
   def visit_literal(literal : Focus::ArrayLiteral(T)) : Nil forall T
     write "ARRAY["
     visit_list literal.value

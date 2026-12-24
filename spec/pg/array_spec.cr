@@ -47,4 +47,14 @@ describe Focus::ArrayExpression do
       stmt.query_one(PG_DATABASE, as: Array(String)).should eq(["python", "wasting time"])
     end
   end
+
+  describe "#at" do
+    it "selects an array element using PostgreSQL's one-based index" do
+      stmt = Employees.select(Employees.skills.at(Focus::PG.int32(1)))
+        .where(Employees.name.eq(Focus::PG.string("vince")))
+
+      stmt.to_sql.should eq("SELECT (employees.skills)[$1] FROM employees WHERE employees.name = $2")
+      stmt.query_one(PG_DATABASE, as: String).should eq("crystal")
+    end
+  end
 end

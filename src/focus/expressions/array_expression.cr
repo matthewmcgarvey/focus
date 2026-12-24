@@ -64,8 +64,4 @@ class Focus::ArrayExpression(T) < Focus::Expression
   def array_append(rhs : T) : Focus::ArrayExpression(T)
     Focus::ArrayExpression(T).new_array_func("ARRAY_APPEND", self, rhs)
   end
-
-  def at(at : IntExpression(Int32)) : T
-    raise "TODO"
-  end
 end
