@@ -16,6 +16,7 @@ module Focus::PG
   extend Focus::Dsl::WhereHelpers
   extend Focus::Dsl::WindowFunctions
   extend Focus::Dsl::TimeFunctions
+  extend Focus::Dsl::TableFunctions
   extend Focus::PG::Dsl::Types
   extend Focus::PG::Dsl::ArrayTypes
   extend Focus::PG::Dsl::TimeFunctions
@@ -44,6 +45,10 @@ module Focus::PG
 
   def self.with_recursive(*ctes : Focus::CommonTableExpression) : Focus::PG::WithStatement
     Focus::PG::WithStatement.new(ctes.to_a, recursive: true)
+  end
+
+  def self.lateral(statement : Focus::SelectStatement | Focus::SetStatement, alias_name : String) : Focus::LateralTable
+    Focus::LateralTable.new(statement, alias_name)
   end
 
   def self.cast(expression : Focus::Expression) : Focus::PG::CastExpression

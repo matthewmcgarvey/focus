@@ -415,6 +415,29 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     write " "
   end
 
+  def visit_table(table : Focus::LateralTable) : Nil
+    write "LATERAL "
+    wrap_in_parens { table.statement.accept(self) }
+    write_identifier table.alias
+    write " "
+  end
+
+  def visit_table(table : Focus::TableFunction) : Nil
+    table.name.split('.').each_with_index do |identifier, index|
+      write "." if index > 0
+      write_identifier(identifier)
+    end
+    write "("
+    visit_list(table.arguments)
+    remove_last_blank unless table.arguments.empty?
+    write ") "
+    if table_alias = table.table_alias
+      write "AS "
+      write_identifier(table_alias)
+      write " "
+    end
+  end
+
   def visit_table(table : Focus::JoinTable) : Nil
     table.lhs.accept(self)
 

@@ -14,6 +14,7 @@ module Focus::SQLite
   extend Focus::Dsl::WhereHelpers
   extend Focus::Dsl::WindowFunctions
   extend Focus::Dsl::TimeFunctions
+  extend Focus::Dsl::TableFunctions
   extend Focus::SQLite::Dsl::Types
   extend Focus::SQLite::Dsl::TimeFunctions
 
