@@ -2,7 +2,7 @@ class Focus::Metadata::Column
   class DataType
     getter name : String
     getter kind : String
-    getter is_unsigned : Bool
+    getter? is_unsigned : Bool
     getter dimensions : Int32
 
     def initialize(@name, @kind, @is_unsigned, @dimensions = 0)
@@ -18,10 +18,10 @@ class Focus::Metadata::Column
   end
 
   getter name : String
-  getter is_primary_key : Bool
-  getter is_nullable : Bool
-  getter is_generated : Bool
-  getter has_default : Bool
+  getter? is_primary_key : Bool
+  getter? is_nullable : Bool
+  getter? is_generated : Bool
+  getter? has_default : Bool
   getter data_type : DataType
   getter comment : String?
 

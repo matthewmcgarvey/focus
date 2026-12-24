@@ -9,7 +9,7 @@ class Product
   property description : String?
   property price : Float64
   property quantity : Int32
-  property is_active : Bool
+  property? is_active : Bool
   property created_at : Time
 end
 

@@ -202,7 +202,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
 
   def visit_expression(expression : Focus::BetweenOperatorExpression) : Nil
     expression.expression.accept(self)
-    write "NOT " if expression.negated
+    write "NOT " if expression.negated?
     write "BETWEEN "
     expression.min.accept(self)
     write "AND "
@@ -300,7 +300,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     name = expression.name.presence
     write name if name
 
-    if !expression.no_brackets
+    if !expression.no_brackets?
       wrap_in_parens { visit_list(expression.parameters) }
     end
   end

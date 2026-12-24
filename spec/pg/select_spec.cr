@@ -10,7 +10,7 @@ class Employee
   property hire_date : Time
   property salary : Int64
   property department_id : Int32
-  property is_remote : Bool
+  property? is_remote : Bool
   property skills : Array(String)?
 end
 

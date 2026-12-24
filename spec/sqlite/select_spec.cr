@@ -10,7 +10,7 @@ class Employee
   property hire_date : String
   property salary : Int32
   property department_id : Int32
-  property is_remote : Bool
+  property? is_remote : Bool
 end
 
 class Department
