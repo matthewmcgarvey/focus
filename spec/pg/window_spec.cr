@@ -1,6 +1,52 @@
 require "../pg_spec_helper"
 
 describe "window functions" do
+  it "executes all shared window functions" do
+    order = Focus::PG.order_by(Employees.name.asc)
+    offset = Focus::IntLiteral(Int32).new(1)
+    default = Focus::IntLiteral(Int32).new(0)
+    stmt = Employees.select(
+      Focus::PG.row_number.over(order),
+      Focus::PG.rank.over(order),
+      Focus::PG.dense_rank.over(order),
+      Focus::PG.percent_rank.over(order),
+      Focus::PG.cume_dist.over(order),
+      Focus::PG.ntile(Focus::IntLiteral(Int32).new(2)).over(order),
+      Focus::PG.lag(Employees.salary).over(order),
+      Focus::PG.lag(Employees.salary, offset).over(order),
+      Focus::PG.lag(Employees.salary, offset, default).over(order),
+      Focus::PG.lead(Employees.salary).over(order),
+      Focus::PG.lead(Employees.salary, offset).over(order),
+      Focus::PG.lead(Employees.salary, offset, default).over(order),
+      Focus::PG.first_value(Employees.salary).over(order),
+      Focus::PG.last_value(Employees.salary).over(order),
+      Focus::PG.nth_value(Employees.salary, offset).over(order)
+    )
+
+    # confirms support as it would raise an error otherwise
+    stmt.query(PG_DATABASE).each { }
+  end
+
+  it "supports row_number" do
+    stmt = Employees.select(
+      Employees.name,
+      Focus::PG.row_number.over(Focus::PG.order_by(Employees.name.asc))
+    )
+    expected_sql = formatted(<<-SQL)
+      SELECT employees.name, ROW_NUMBER() OVER (ORDER BY employees.name ASC)
+      FROM employees
+    SQL
+    stmt.to_sql.should eq(expected_sql)
+
+    results = stmt.query_all(PG_DATABASE, as: {String, Int64})
+    results.should eq([
+      {"marry", 1_i64},
+      {"penny", 2_i64},
+      {"tom", 3_i64},
+      {"vince", 4_i64},
+    ])
+  end
+
   it "allows window function with no arguments" do
     stmt = Employees.select(
       Employees.department_id,

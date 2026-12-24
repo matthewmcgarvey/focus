@@ -1,6 +1,54 @@
 require "../sqlite_spec_helper"
 
 describe "window functions" do
+  it "executes all shared window functions" do
+    order = Focus::SQLite.order_by(Employees.name.asc)
+    offset = Focus::IntLiteral(Int32).new(1)
+    default = Focus::IntLiteral(Int32).new(0)
+    stmt = Employees.select(
+      Focus::SQLite.row_number.over(order),
+      Focus::SQLite.rank.over(order),
+      Focus::SQLite.dense_rank.over(order),
+      Focus::SQLite.percent_rank.over(order),
+      Focus::SQLite.cume_dist.over(order),
+      Focus::SQLite.ntile(Focus::IntLiteral(Int32).new(2)).over(order),
+      Focus::SQLite.lag(Employees.salary).over(order),
+      Focus::SQLite.lag(Employees.salary, offset).over(order),
+      Focus::SQLite.lag(Employees.salary, offset, default).over(order),
+      Focus::SQLite.lead(Employees.salary).over(order),
+      Focus::SQLite.lead(Employees.salary, offset).over(order),
+      Focus::SQLite.lead(Employees.salary, offset, default).over(order),
+      Focus::SQLite.first_value(Employees.salary).over(order),
+      Focus::SQLite.last_value(Employees.salary).over(order),
+      Focus::SQLite.nth_value(Employees.salary, offset).over(order)
+    )
+
+    # confirms support as it would raise an error otherwise
+    stmt.query(SQLITE_DATABASE).each { }
+  end
+
+  it "supports shared ranking and value functions" do
+    order = Focus::SQLite.order_by(Employees.name.asc)
+    stmt = Employees.select(
+      Employees.name,
+      Focus::SQLite.row_number.over(order),
+      Focus::SQLite.lag(Employees.name).over(order)
+    )
+    expected_sql = formatted(<<-SQL)
+      SELECT employees.name, ROW_NUMBER() OVER (ORDER BY employees.name ASC), LAG(employees.name) OVER (ORDER BY employees.name ASC)
+      FROM employees
+    SQL
+    stmt.to_sql.should eq(expected_sql)
+
+    results = stmt.query_all(SQLITE_DATABASE, as: {String, Int64, String?})
+    results.should eq([
+      {"marry", 1_i64, nil},
+      {"penny", 2_i64, "marry"},
+      {"tom", 3_i64, "penny"},
+      {"vince", 4_i64, "tom"},
+    ])
+  end
+
   it "allows window function with no arguments" do
     stmt = Employees.select(
       Employees.department_id,
