@@ -1,8 +1,13 @@
 class Focus::Window
   getter partition_by : Array(Focus::Expression)?
   getter order_by : Focus::OrderByListClause?
+  getter frame : Focus::WindowFrame?
 
-  def initialize(@partition_by : Array(Focus::Expression)? = nil, @order_by : Focus::OrderByListClause? = nil)
+  def initialize(
+    @partition_by : Array(Focus::Expression)? = nil,
+    @order_by : Focus::OrderByListClause? = nil,
+    @frame : Focus::WindowFrame? = nil,
+  )
   end
 
   def accept(visitor : Focus::SqlVisitor) : Nil

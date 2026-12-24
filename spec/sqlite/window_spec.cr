@@ -116,4 +116,52 @@ describe "window functions" do
     results.find! { |result| result[0] == 2 && result[1] == "penny" }[2].should eq(100)
     results.find! { |result| result[0] == 2 && result[1] == "tom" }[2].should eq(300)
   end
+
+  it "supports ROWS, RANGE, and GROUPS window frames" do
+    order = Focus::SQLite.order_by(Employees.name.asc)
+    rows = Focus::SQLite.rows_between(Focus::SQLite.unbounded_preceding, Focus::SQLite.current_row)
+    range = Focus::SQLite.range_between(Focus::SQLite.unbounded_preceding, Focus::SQLite.current_row)
+    groups = Focus::SQLite.groups_between(Focus::SQLite.unbounded_preceding, Focus::SQLite.current_row)
+    stmt = Employees.select(
+      Employees.name,
+      Focus::SQLite.sum(Employees.salary).over(order, rows),
+      Focus::SQLite.sum(Employees.salary).over(order, range),
+      Focus::SQLite.sum(Employees.salary).over(order, groups)
+    )
+
+    stmt.to_sql.should eq(formatted(<<-SQL))
+      SELECT employees.name,
+        SUM(employees.salary) OVER (ORDER BY employees.name ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+        SUM(employees.salary) OVER (ORDER BY employees.name ASC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+        SUM(employees.salary) OVER (ORDER BY employees.name ASC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+      FROM employees
+    SQL
+    results = stmt.query_all(SQLITE_DATABASE, as: {String, Int32, Int32, Int32})
+    results.map { |row| {row[1], row[2], row[3]} }.should eq([
+      {50, 50, 50},
+      {150, 150, 150},
+      {350, 350, 350},
+      {450, 450, 450},
+    ])
+  end
+
+  it "supports offset frame bounds" do
+    frame = Focus::SQLite.rows_between(Focus::SQLite.preceding(1), Focus::SQLite.following(1))
+    stmt = Employees.select(
+      Employees.name,
+      Focus::SQLite.sum(Employees.salary).over(Focus::SQLite.order_by(Employees.name.asc), frame)
+    )
+
+    stmt.to_sql.should eq(formatted(<<-SQL))
+      SELECT employees.name, SUM(employees.salary) OVER (ORDER BY employees.name ASC ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+      FROM employees
+    SQL
+    results = stmt.query_all(SQLITE_DATABASE, as: {String, Int32})
+    results.should eq([
+      {"marry", 150},
+      {"penny", 350},
+      {"tom", 400},
+      {"vince", 300},
+    ])
+  end
 end

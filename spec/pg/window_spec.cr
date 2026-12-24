@@ -119,4 +119,52 @@ describe "window functions" do
     results.find! { |result| result[0] == 2 && result[1] == "penny" }[2].should eq(100)
     results.find! { |result| result[0] == 2 && result[1] == "tom" }[2].should eq(300)
   end
+
+  it "supports ROWS, RANGE, and GROUPS window frames" do
+    order = Focus::PG.order_by(Employees.name.asc)
+    rows = Focus::PG.rows_between(Focus::PG.unbounded_preceding, Focus::PG.current_row)
+    range = Focus::PG.range_between(Focus::PG.unbounded_preceding, Focus::PG.current_row)
+    groups = Focus::PG.groups_between(Focus::PG.unbounded_preceding, Focus::PG.current_row)
+    stmt = Employees.select(
+      Employees.name,
+      Focus::PG.sum(Employees.salary).over(order, rows),
+      Focus::PG.sum(Employees.salary).over(order, range),
+      Focus::PG.sum(Employees.salary).over(order, groups)
+    )
+
+    stmt.to_sql.should eq(formatted(<<-SQL))
+      SELECT employees.name,
+        SUM(employees.salary) OVER (ORDER BY employees.name ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+        SUM(employees.salary) OVER (ORDER BY employees.name ASC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+        SUM(employees.salary) OVER (ORDER BY employees.name ASC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+      FROM employees
+    SQL
+    results = stmt.query_all(PG_DATABASE, as: {String, PG::Numeric, PG::Numeric, PG::Numeric})
+    results.map { |row| {row[1].to_f.to_i, row[2].to_f.to_i, row[3].to_f.to_i} }.should eq([
+      {50, 50, 50},
+      {150, 150, 150},
+      {350, 350, 350},
+      {450, 450, 450},
+    ])
+  end
+
+  it "supports offset frame bounds" do
+    frame = Focus::PG.rows_between(Focus::PG.preceding(1), Focus::PG.following(1))
+    stmt = Employees.select(
+      Employees.name,
+      Focus::PG.sum(Employees.salary).over(Focus::PG.order_by(Employees.name.asc), frame)
+    )
+
+    stmt.to_sql.should eq(formatted(<<-SQL))
+      SELECT employees.name, SUM(employees.salary) OVER (ORDER BY employees.name ASC ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+      FROM employees
+    SQL
+    results = stmt.query_all(PG_DATABASE, as: {String, PG::Numeric})
+    results.map { |row| {row[0], row[1].to_f.to_i} }.should eq([
+      {"marry", 150},
+      {"penny", 350},
+      {"tom", 400},
+      {"vince", 300},
+    ])
+  end
 end

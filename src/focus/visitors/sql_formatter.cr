@@ -464,6 +464,9 @@ class Focus::SqlFormatter < Focus::SqlVisitor
       visit_list(partition_by)
     end
     window.order_by.try(&.accept(self))
+    if frame = window.frame
+      write "#{frame.mode} BETWEEN #{frame.start_bound.to_sql} AND #{frame.end_bound.to_sql} "
+    end
   end
 
   def visit_token(token : Focus::ColumnToken) : Nil

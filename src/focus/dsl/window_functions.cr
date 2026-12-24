@@ -70,6 +70,38 @@ module Focus::Dsl::WindowFunctions
     Focus::Window.new(order_by: order_by_list)
   end
 
+  def unbounded_preceding : Focus::WindowFrameBound
+    Focus::WindowFrameBound.unbounded_preceding
+  end
+
+  def preceding(offset : Int32) : Focus::WindowFrameBound
+    Focus::WindowFrameBound.preceding(offset)
+  end
+
+  def current_row : Focus::WindowFrameBound
+    Focus::WindowFrameBound.current_row
+  end
+
+  def following(offset : Int32) : Focus::WindowFrameBound
+    Focus::WindowFrameBound.following(offset)
+  end
+
+  def unbounded_following : Focus::WindowFrameBound
+    Focus::WindowFrameBound.unbounded_following
+  end
+
+  def rows_between(start_bound : Focus::WindowFrameBound, end_bound : Focus::WindowFrameBound) : Focus::Window
+    window_frame(Focus::WindowFrame::Mode::ROWS, start_bound, end_bound)
+  end
+
+  def range_between(start_bound : Focus::WindowFrameBound, end_bound : Focus::WindowFrameBound) : Focus::Window
+    window_frame(Focus::WindowFrame::Mode::RANGE, start_bound, end_bound)
+  end
+
+  def groups_between(start_bound : Focus::WindowFrameBound, end_bound : Focus::WindowFrameBound) : Focus::Window
+    window_frame(Focus::WindowFrame::Mode::GROUPS, start_bound, end_bound)
+  end
+
   private def int_window_function(name : String) : Focus::IntWindowExpression(Int64)
     func = Focus::FunctionExpression.new(name, [] of Focus::Expression)
     Focus::IntWindowExpression(Int64).new(func)
@@ -78,5 +110,14 @@ module Focus::Dsl::WindowFunctions
   private def float_window_function(name : String) : Focus::FloatWindowExpression(Float64)
     func = Focus::FunctionExpression.new(name, [] of Focus::Expression)
     Focus::FloatWindowExpression(Float64).new(func)
+  end
+
+  private def window_frame(
+    mode : Focus::WindowFrame::Mode,
+    start_bound : Focus::WindowFrameBound,
+    end_bound : Focus::WindowFrameBound,
+  ) : Focus::Window
+    frame = Focus::WindowFrame.new(mode, start_bound, end_bound)
+    Focus::Window.new(frame: frame)
   end
 end
