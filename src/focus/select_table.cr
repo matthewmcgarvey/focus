@@ -2,7 +2,7 @@ class Focus::SelectTable
   include Focus::ReadableTable
   include Focus::SerializableTable
 
-  getter statement : Focus::Statement # TODO: statement with expressions type of module that SelectStatement includes
+  getter statement : Focus::Statement
   getter alias : String
   getter column_aliases : Array(Focus::ColumnReferenceExpression)?
 
