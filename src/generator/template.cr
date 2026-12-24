@@ -3,13 +3,20 @@ require "ecr"
 require "./templates/*"
 
 class Focus::Template
-  def self.dialect(dialect : Focus::Dialect) : Template
-    new(dialect)
+  def self.dialect(
+    dialect : Focus::Dialect,
+    column_type_mappings : Array(Focus::Generator::ColumnTypeMapping) = [] of Focus::Generator::ColumnTypeMapping,
+  ) : Template
+    new(dialect, column_type_mappings)
   end
 
   getter dialect : Focus::Dialect
+  getter column_type_mappings : Array(Focus::Generator::ColumnTypeMapping)
 
-  def initialize(@dialect : Focus::Dialect)
+  def initialize(
+    @dialect : Focus::Dialect,
+    @column_type_mappings : Array(Focus::Generator::ColumnTypeMapping) = [] of Focus::Generator::ColumnTypeMapping,
+  )
   end
 
   def process_schema(dest_dir : String, db_name : String, schema : Metadata::Schema)
@@ -42,7 +49,7 @@ class Focus::Template
       file_path = File.join(schema_path, name, "#{table.name}.cr")
       FileUtils.touch(file_path)
 
-      table_templ = Templates::TableTemplate.new(module_name, name.capitalize, schema_name, dialect, table)
+      table_templ = Templates::TableTemplate.new(module_name, name.capitalize, schema_name, dialect, table, column_type_mappings)
       File.open(file_path, "w") do |file|
         table_templ.to_s(file)
       end

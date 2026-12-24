@@ -1,4 +1,7 @@
 class RunCommand < Cling::Command
+  # Custom mappings are checked before the generator's built-in type mappings.
+  property column_type_mappings = [] of Focus::Generator::ColumnTypeMapping
+
   def setup : Nil
     @name = "run"
     @description = "Generates Focus classes from your database"
@@ -36,7 +39,7 @@ class RunCommand < Cling::Command
 
   private def generate_pg(db_url : String, output_dir : String, schema : String)
     dialect = Focus::PG::Dialect.new
-    template = Focus::Template.dialect(dialect)
+    template = Focus::Template.dialect(dialect, column_type_mappings)
     generator = Focus::PG::Generator.from_url(
       url: db_url,
       dest_dir: output_dir,
@@ -48,7 +51,7 @@ class RunCommand < Cling::Command
 
   private def generate_sqlite(db_url : String, output_dir : String)
     dialect = Focus::SQLite::Dialect.new
-    template = Focus::Template.dialect(dialect)
+    template = Focus::Template.dialect(dialect, column_type_mappings)
     generator = Focus::SQLite::Generator.from_url(
       url: db_url,
       dest_dir: output_dir,
