@@ -72,7 +72,7 @@ class Focus::Templates::TableTemplate
       column_type_mappings : Array(Focus::Generator::ColumnTypeMapping),
     ) : String
       mapping = column_type_mappings.find(&.matches?(data_type)) || built_in_mapping(data_type)
-      if data_type.is_array?
+      if data_type.array?
         expression_type = mapping.array_element_type || raise ArgumentError.new(
           "No array expression type configured for database type #{data_type.name}"
         )

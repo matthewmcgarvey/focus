@@ -20,39 +20,47 @@ class Focus::BoolExpression < Focus::Expression
     _not_eq(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_distinct_from(rhs : Focus::BoolExpression) : Focus::BoolExpression
     _is_distinct_from(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_not_distinct_from(rhs : Focus::BoolExpression) : Focus::BoolExpression
     _is_not_distinct_from(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_true : Focus::BoolExpression
     expression = Focus::PostfixOperatorExpression.new(self, "IS TRUE")
     Focus::BoolExpression.new(expression)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_not_true : Focus::BoolExpression
     expression = Focus::PostfixOperatorExpression.new(self, "IS NOT TRUE")
     Focus::BoolExpression.new(expression)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_false : Focus::BoolExpression
     expression = Focus::PostfixOperatorExpression.new(self, "IS FALSE")
     Focus::BoolExpression.new(expression)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_not_false : Focus::BoolExpression
     expression = Focus::PostfixOperatorExpression.new(self, "IS NOT FALSE")
     Focus::BoolExpression.new(expression)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_unknown : Focus::BoolExpression
     expression = Focus::PostfixOperatorExpression.new(self, "IS UNKNOWN")
     Focus::BoolExpression.new(expression)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_not_unknown : Focus::BoolExpression
     expression = Focus::PostfixOperatorExpression.new(self, "IS NOT UNKNOWN")
     Focus::BoolExpression.new(expression)

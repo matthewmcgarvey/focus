@@ -8,7 +8,7 @@ class Focus::Metadata::Column
     def initialize(@name, @kind, @is_unsigned, @dimensions = 0)
     end
 
-    def is_array? : Bool
+    def array? : Bool
       dimensions > 0
     end
 

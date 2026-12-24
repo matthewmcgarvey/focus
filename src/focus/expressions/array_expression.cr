@@ -17,10 +17,12 @@ class Focus::ArrayExpression(T) < Focus::Expression
     _not_eq(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_distinct_from(rhs : Focus::ArrayExpression(T)) : Focus::BoolExpression
     _is_distinct_from(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_not_distinct_from(rhs : Focus::ArrayExpression(T)) : Focus::BoolExpression
     _is_not_distinct_from(rhs)
   end
@@ -45,6 +47,7 @@ class Focus::ArrayExpression(T) < Focus::Expression
     binary_op("@>", rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_contained_by(rhs : Focus::ArrayExpression(T)) : BoolExpression
     binary_op("<@", rhs)
   end

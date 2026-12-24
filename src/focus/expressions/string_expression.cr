@@ -17,10 +17,12 @@ class Focus::StringExpression < Focus::Expression
     _not_eq(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_distinct_from(rhs : Focus::StringExpression) : Focus::BoolExpression
     _is_distinct_from(rhs)
   end
 
+  # ameba:disable Naming/PredicateName
   def is_not_distinct_from(rhs : Focus::StringExpression) : Focus::BoolExpression
     _is_not_distinct_from(rhs)
   end
