@@ -162,10 +162,6 @@ Users.update
   .exec(database)
 ```
 
-## TODO
-
-- Add keyset pagination helpers
-
 ## Contributing
 
 1. Fork it (<https://github.com/matthewmcgarvey/focus/fork>)
