@@ -40,6 +40,78 @@ describe "SQLite JSON functions" do
     ).query_one(SQLITE_DATABASE, String).should eq(%({"score":4}))
   end
 
+  it "constructs, extracts, and updates SQLite JSONB values" do
+    document = Focus::SQLite.jsonb(%({"profile":{"score":7},"active":true}))
+
+    Focus::SQLite.select(Focus::SQLite.json_valid(document, 8))
+      .query_one(SQLITE_DATABASE, Int64).should eq(1)
+    Focus::SQLite.select(Focus::SQLite.jsonb_extract(document, "$.profile.score"))
+      .where(Focus::SQLite.jsonb_extract(document, "$.profile.score").eq(Focus::SQLite.int32(7)))
+      .query_one(SQLITE_DATABASE, Int64).should eq(7)
+
+    nested = Focus::SQLite.jsonb_extract(document, "$.profile")
+    Focus::SQLite.select(Focus::SQLite.json_valid(nested, 8))
+      .query_one(SQLITE_DATABASE, Int64).should eq(1)
+
+    updated = Focus::SQLite.jsonb_set(
+      document,
+      Focus::SQLite.string("$.profile.score"),
+      Focus::SQLite.int32(9)
+    )
+    Focus::SQLite.select(Focus::SQLite.jsonb_extract(updated, "$.profile.score"))
+      .query_one(SQLITE_DATABASE, Int64).should eq(9)
+  end
+
+  it "creates and aggregates SQLite JSONB documents" do
+    object = Focus::SQLite.jsonb_object(
+      Focus::SQLite.string("score"),
+      Focus::SQLite.int32(7)
+    )
+    array = Focus::SQLite.jsonb_array(Focus::SQLite.int32(1), Focus::SQLite.int32(2))
+
+    Focus::SQLite.select(Focus::SQLite.json_valid(object, 8))
+      .query_one(SQLITE_DATABASE, Int64).should eq(1)
+    Focus::SQLite.select(Focus::SQLite.json_valid(array, 8))
+      .query_one(SQLITE_DATABASE, Int64).should eq(1)
+    Focus::SQLite.select(Focus::SQLite.json_valid(
+      Focus::SQLite.jsonb_group_array(Focus::SQLite.int32(3)),
+      8
+    )).query_one(SQLITE_DATABASE, Int64).should eq(1)
+    Focus::SQLite.select(Focus::SQLite.json_valid(
+      Focus::SQLite.jsonb_group_object(Focus::SQLite.string("score"), Focus::SQLite.int32(3)),
+      8
+    )).query_one(SQLITE_DATABASE, Int64).should eq(1)
+  end
+
+  it "inserts, replaces, patches, and removes paths in SQLite JSONB" do
+    document = Focus::SQLite.jsonb(%({"score":7,"active":true}))
+
+    inserted = Focus::SQLite.jsonb_insert(
+      document,
+      Focus::SQLite.string("$.name"),
+      Focus::SQLite.string("Ada")
+    )
+    replaced = Focus::SQLite.jsonb_replace(
+      inserted,
+      Focus::SQLite.string("$.score"),
+      Focus::SQLite.int32(8)
+    )
+    patched = Focus::SQLite.jsonb_patch(
+      replaced,
+      Focus::SQLite.string(%({"score":9}))
+    )
+    removed = Focus::SQLite.jsonb_remove(patched, Focus::SQLite.string("$.active"))
+
+    Focus::SQLite.select(Focus::SQLite.jsonb_extract(removed, "$.score"))
+      .query_one(SQLITE_DATABASE, Int64).should eq(9)
+    Focus::SQLite.select(Focus::SQLite.jsonb_extract(removed, "$.name"))
+      .query_one(SQLITE_DATABASE, String).should eq("Ada")
+    Focus::SQLite.select(Focus::SQLite.json_type(removed, "$.active").is_null)
+      .query_one(SQLITE_DATABASE, Int64).should eq(1)
+    Focus::SQLite.select(Focus::SQLite.json_valid(removed, 8))
+      .query_one(SQLITE_DATABASE, Int64).should eq(1)
+  end
+
   it "reports JSON validity, type, and array length" do
     document = Focus::SQLite.string(%({"scores":[4,5]}))
 
