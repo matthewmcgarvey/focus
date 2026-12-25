@@ -1,6 +1,14 @@
 class Focus::SQLite::Table < Focus::Table
   getter dialect : Focus::Dialect = Focus::SQLite::Dialect.new
 
+  def select(*fields : Focus::Expression | Array(Focus::Expression)) : Focus::SQLite::SelectStatement
+    Focus::SQLite.select(*fields).from(self)
+  end
+
+  def select : Focus::SQLite::SelectStatement
+    Focus::SQLite.select.from(self)
+  end
+
   # Returns SQLite's hidden rowid pseudo-column for a rowid table.
   # It is unavailable on WITHOUT ROWID tables and can be shadowed by a declared column.
   def rowid : Focus::IntColumn(Int64)

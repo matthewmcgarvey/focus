@@ -1,6 +1,14 @@
 class Focus::PG::Table < Focus::Table
   getter dialect : Focus::Dialect = Focus::PG::Dialect.new
 
+  def select(*fields : Focus::Expression | Array(Focus::Expression)) : Focus::PG::SelectStatement
+    Focus::PG.select(*fields).from(self)
+  end
+
+  def select : Focus::PG::SelectStatement
+    Focus::PG.select.from(self)
+  end
+
   def xmin : Focus::PG::XidColumn
     Focus::PG::XidColumn.new("xmin", system_column_table_name)
   end
