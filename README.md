@@ -186,6 +186,36 @@ Generate definitions for SQLite or PostgreSQL:
 
 The CLI options are `--source` (`sqlite` or `postgres`), `--db` (connection URL), `--output` (destination directory), and `--schema` (PostgreSQL schema; defaults to `public`). Generated definitions reflect the database schema and should be regenerated rather than edited by hand.
 
+## PostGIS
+
+PostGIS extends PostgreSQL, so require both APIs in order:
+
+```crystal
+require "focus/pg"
+require "focus/pg/extensions/postgis"
+```
+
+The bundled CLI does not include PostGIS type mappings. To generate tables with geometry or geography columns, build a custom CLI that registers the extension's mappings:
+
+```crystal
+require "cling"
+require "focus"
+require "focus/pg"
+require "focus/sqlite"
+require "focus/generator/**"
+require "focus/pg/extensions/postgis"
+require "focus/cli/main_command"
+require "focus/cli/run_command"
+
+main = Focus::CLI::MainCommand.new
+run_command = Focus::CLI::RunCommand.new
+run_command.column_type_mappings.concat(Focus::PG::PostGIS.column_type_mappings)
+main.add_command(run_command)
+main.execute ARGV
+```
+
+Set your shard's CLI target to this file and build it with `shards build`; use it with `--source postgres` as usual.
+
 ## Development
 
 Run the test suite and linter from a Focus checkout:
