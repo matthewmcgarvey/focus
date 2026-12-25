@@ -71,8 +71,11 @@ jobs:
       - name: Run specs
         run: make test
 
-      - name: Run Ameba Linter
-        uses: crystal-ameba/github-action@v1
+      - name: Build Ameba
+        run: shards build ameba
+
+      - name: Run Ameba
+        run: ./bin/ameba
 
       - name: Build CLI
         run: shards build focus
