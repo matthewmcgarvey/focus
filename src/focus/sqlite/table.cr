@@ -1,3 +1,4 @@
+# A SQLite table that builds SQLite-dialect statements.
 class Focus::SQLite::Table < Focus::Table
   getter dialect : Focus::Dialect = Focus::SQLite::Dialect.new
 

@@ -1,4 +1,6 @@
+# PostgreSQL aggregate functions beyond the core aggregate DSL.
 module Focus::PG::Dsl::Aggregation
+  # Collects expression values into an array, optionally with DISTINCT or FILTER.
   def array_agg(
     expr : T,
     distinct : Bool = false,

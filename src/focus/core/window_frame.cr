@@ -1,3 +1,4 @@
+# A boundary used to define a window frame.
 class Focus::WindowFrameBound
   enum BoundType
     UNBOUNDED_PRECEDING
@@ -76,6 +77,7 @@ class Focus::WindowFrameBound
   end
 end
 
+# A ROWS, RANGE, or GROUPS frame for a window.
 class Focus::WindowFrame
   enum Mode
     ROWS

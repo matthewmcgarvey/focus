@@ -1,3 +1,4 @@
+# A table-valued SQL function usable as a FROM relation.
 class Focus::TableFunction
   include Focus::ReadableTable
   include Focus::SerializableTable

@@ -1,3 +1,4 @@
+# A typed array column.
 class Focus::ArrayColumn(T) < Focus::ArrayExpression(T)
   include Focus::Column
 

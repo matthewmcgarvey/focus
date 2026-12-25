@@ -1,3 +1,4 @@
+# A floating-point table column with the given Crystal type.
 class Focus::FloatColumn(FLOAT_TYPE) < Focus::FloatExpression(FLOAT_TYPE)
   include Focus::Column
 

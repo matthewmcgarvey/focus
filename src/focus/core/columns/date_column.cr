@@ -1,3 +1,4 @@
+# A date table column.
 class Focus::DateColumn < Focus::DateExpression
   include Focus::Column
 

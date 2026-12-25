@@ -1,3 +1,4 @@
+# Visitor interface used to render Focus expressions, clauses, and statements.
 abstract class Focus::SqlVisitor
   abstract def visit_statement(statement : Focus::Statement) : Nil
   abstract def visit_clause(clause : Focus::Clause) : Nil

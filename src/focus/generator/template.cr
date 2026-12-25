@@ -2,7 +2,9 @@ require "file_utils"
 require "ecr"
 require "./templates/*"
 
+# Renders schema metadata into Crystal table and enum definitions.
 class Focus::Template
+  # Creates a template configured for a dialect and optional type mappings.
   def self.dialect(
     dialect : Focus::Dialect,
     column_type_mappings : Array(Focus::Generator::ColumnTypeMapping) = [] of Focus::Generator::ColumnTypeMapping,
@@ -19,6 +21,8 @@ class Focus::Template
   )
   end
 
+  # Generates source files in `dest_dir`, replacing that schema's existing
+  # generated output.
   def process_schema(dest_dir : String, db_name : String, schema : Metadata::Schema)
     if schema.empty?
       puts "Nothing found to generate. Exiting..."

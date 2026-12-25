@@ -1,3 +1,4 @@
+# A JSONB expression with JSONB operators.
 class Focus::JsonbExpression < Focus::Expression
   include Focus::ExpressionEquality(Focus::JsonbExpression)
 

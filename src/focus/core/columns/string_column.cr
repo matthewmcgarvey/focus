@@ -1,3 +1,4 @@
+# A string table column.
 class Focus::StringColumn < Focus::StringExpression
   include Focus::Column
 

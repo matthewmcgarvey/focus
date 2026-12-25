@@ -1,3 +1,4 @@
+# Constructors for PostgreSQL-specific literal types.
 module Focus::PG::Dsl::Types
   def date(year : Int32, month : Int8, day : Int8) : Focus::DateExpression
     time_str = sprintf("%04d-%02d-%02d", {year, month, day})

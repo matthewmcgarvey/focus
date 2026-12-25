@@ -1,3 +1,4 @@
+# A SQL date expression.
 class Focus::DateExpression < Focus::Expression
   include Focus::ExpressionComparisons(Focus::DateExpression)
 

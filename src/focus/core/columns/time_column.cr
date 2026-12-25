@@ -1,3 +1,4 @@
+# A time-of-day table column.
 class Focus::TimeColumn < Focus::TimeExpression
   include Focus::Column
 

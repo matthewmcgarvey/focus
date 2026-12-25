@@ -1,3 +1,7 @@
+# Base class for database tables.
+#
+# Concrete dialect tables provide the SQL dialect and table-specific select
+# statement construction.
 abstract class Focus::Table
   include Focus::UpdateableTable
   include Focus::ReadableTable
@@ -10,6 +14,7 @@ abstract class Focus::Table
 
   abstract def dialect : Focus::Dialect
 
+  # Creates a table with the given schema, name, alias, and columns.
   def initialize(@schema_name : String?, @table_name : String, @table_alias : String?, @columns : Array(Focus::Expression))
     @columns.each do |col|
       if col.is_a?(Focus::Column)
@@ -18,10 +23,12 @@ abstract class Focus::Table
     end
   end
 
+  # Returns a copy of this table with the requested alias.
   def aliased(table_alias : String? = nil) : self
     self.class.new(schema_name, table_name, table_alias)
   end
 
+  # Returns the special `excluded` relation used by conflict updates.
   def excluded : self
     self.class.new(nil, "excluded", nil)
   end

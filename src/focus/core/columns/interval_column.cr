@@ -1,3 +1,4 @@
+# An interval table column.
 class Focus::IntervalColumn < Focus::IntervalExpression
   include Focus::Column
 

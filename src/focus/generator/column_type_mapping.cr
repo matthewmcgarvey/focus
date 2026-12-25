@@ -1,8 +1,10 @@
 require "./metadata/column"
 
 module Focus::Generator
-  # Maps a database type name to the fully qualified Crystal types used in generated tables.
-  # For array columns, array_element_type is the expression type wrapped by Focus::ArrayColumn.
+  # Maps a database type to the Crystal types used in generated table definitions.
+  #
+  # For array columns, `array_element_type` is the expression type wrapped by
+  # `Focus::ArrayColumn`.
   struct ColumnTypeMapping
     getter sql_type : String
     getter column_type : String
@@ -11,6 +13,7 @@ module Focus::Generator
     def initialize(@sql_type : String, @column_type : String, @array_element_type : String? = nil)
     end
 
+    # Returns whether this mapping matches the database type.
     def matches?(data_type : Focus::Metadata::Column::DataType) : Bool
       sql_type.upcase == data_type.name.upcase
     end

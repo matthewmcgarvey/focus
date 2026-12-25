@@ -1,3 +1,4 @@
+# A boolean SQL expression.
 class Focus::BoolExpression < Focus::Expression
   include Focus::ExpressionEquality(Focus::BoolExpression)
 

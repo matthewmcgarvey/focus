@@ -1,3 +1,4 @@
+# Equality predicates available on typed expressions.
 module Focus::ExpressionEquality(T)
   def eq(rhs : T) : Focus::BoolExpression
     _eq(rhs)
@@ -18,6 +19,7 @@ module Focus::ExpressionEquality(T)
   end
 end
 
+# Comparison predicates available on typed expressions.
 module Focus::ExpressionComparisons(T)
   include Focus::ExpressionEquality(T)
 
@@ -46,6 +48,7 @@ module Focus::ExpressionComparisons(T)
   end
 end
 
+# Arithmetic operations for numeric expressions.
 module Focus::NumericOperations(RESULT, RHS)
   def add(rhs : RHS) : RESULT
     RESULT.new(_add(rhs))

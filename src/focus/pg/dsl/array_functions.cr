@@ -1,3 +1,4 @@
+# PostgreSQL array operators and functions.
 module Focus::PG::Dsl::ArrayFunctions
   def array_remove(array : Focus::ArrayExpression(T), value : T) : Focus::ArrayExpression(T) forall T
     expression = Focus::FunctionExpression.new("ARRAY_REMOVE", [array, value] of Focus::Expression)

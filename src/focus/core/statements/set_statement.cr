@@ -1,3 +1,4 @@
+# A SELECT combined with another query by a set operator.
 abstract class Focus::SetStatement < Focus::Statement
   getter operator : SetOperator
   getter lhs : Focus::SelectStatement

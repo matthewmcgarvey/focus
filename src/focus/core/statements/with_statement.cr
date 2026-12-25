@@ -1,3 +1,4 @@
+# A WITH or WITH RECURSIVE statement.
 abstract class Focus::WithStatement < Focus::Statement
   getter ctes : Array(Focus::CommonTableExpression)
   getter primary_statement : Focus::Statement?

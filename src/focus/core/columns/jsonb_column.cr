@@ -1,3 +1,4 @@
+# A JSONB table column.
 class Focus::JsonbColumn < Focus::JsonbExpression
   include Focus::Column
 

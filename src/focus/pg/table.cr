@@ -1,3 +1,4 @@
+# A PostgreSQL table that builds PostgreSQL-dialect statements.
 class Focus::PG::Table < Focus::Table
   getter dialect : Focus::Dialect = Focus::PG::Dialect.new
 

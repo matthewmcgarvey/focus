@@ -1,3 +1,4 @@
+# An integer table column with the given Crystal type.
 class Focus::IntColumn(INT_TYPE) < Focus::IntExpression(INT_TYPE)
   include Focus::Column
 

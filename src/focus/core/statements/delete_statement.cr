@@ -1,3 +1,4 @@
+# A composable DELETE statement.
 abstract class Focus::DeleteStatement < Focus::Statement
   getter delete_clause : Focus::DeleteClause
   getter using_clause : Focus::UsingClause?
@@ -7,11 +8,13 @@ abstract class Focus::DeleteStatement < Focus::Statement
   def initialize(@delete_clause : Focus::DeleteClause)
   end
 
+  # Adds a WHERE predicate.
   def where(expression : Focus::BoolExpression) : self
     @where_clause = Focus::WhereClause.new(expression)
     self
   end
 
+  # Adds a RETURNING projection.
   def returning(*returning_vals : Focus::Expression) : self
     @returning_clause = Focus::ReturningClause.new(returning_vals.select(Focus::Expression))
     self

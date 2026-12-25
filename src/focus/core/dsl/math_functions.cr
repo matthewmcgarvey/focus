@@ -1,3 +1,4 @@
+# SQL numeric and mathematical functions.
 module Focus::Dsl::MathFunctions
   # abs - Absolute value
   def abs(expr : Focus::FloatExpression(T)) : Focus::FloatExpression(T) forall T
@@ -8,24 +9,29 @@ module Focus::Dsl::MathFunctions
     Focus::IntExpression(T).new_int_func("ABS", expr)
   end
 
+  # Rounds a numeric expression up to the next integer.
   def ceil(expr : Focus::FloatExpression(T)) : Focus::FloatExpression(T) forall T
     Focus::FloatExpression(T).new_float_func("CEIL", expr)
   end
 
+  # Rounds a numeric expression down to the previous integer.
   def floor(expr : Focus::FloatExpression(T)) : Focus::FloatExpression(T) forall T
     Focus::FloatExpression(T).new_float_func("FLOOR", expr)
   end
 
+  # Rounds a number, optionally to the given decimal precision.
   def round(expr : Focus::FloatExpression(T), precision : Focus::IntExpression(I)? = nil) : Focus::FloatExpression(T) forall T, I
     func = Focus::FunctionExpression.new("ROUND", [expr.as(Focus::Expression), precision.as(Focus::Expression?)].compact)
     Focus::FloatExpression(T).new(func)
   end
 
+  # Truncates a number, optionally to the given decimal precision.
   def trunc(expr : Focus::FloatExpression(T), precision : Focus::IntExpression(I)? = nil) : Focus::FloatExpression(T) forall T, I
     func = Focus::FunctionExpression.new("TRUNC", [expr.as(Focus::Expression), precision.as(Focus::Expression?)].compact)
     Focus::FloatExpression(T).new(func)
   end
 
+  # Raises `base` to `exponent`.
   def pow(base : Focus::NumericExpression, exponent : Focus::NumericExpression) : Focus::FloatExpression(Float64)
     Focus::FloatExpression(Float64).new_float_func("POW", base, exponent)
   end
@@ -34,14 +40,17 @@ module Focus::Dsl::MathFunctions
     Focus::FloatExpression(Float64).new_float_func("POWER", base, exponent)
   end
 
+  # Returns the square root of an expression.
   def sqrt(expr : Focus::NumericExpression) : Focus::FloatExpression(Float64)
     Focus::FloatExpression(Float64).new_float_func("SQRT", expr)
   end
 
+  # Returns the natural logarithm of an expression.
   def ln(expr : Focus::NumericExpression) : Focus::FloatExpression(Float64)
     Focus::FloatExpression(Float64).new_float_func("LN", expr)
   end
 
+  # Returns the logarithm of an expression.
   def log(expr : Focus::NumericExpression) : Focus::FloatExpression(Float64)
     Focus::FloatExpression(Float64).new_float_func("LOG", expr)
   end

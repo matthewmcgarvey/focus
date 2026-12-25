@@ -1,20 +1,26 @@
+# SQL window functions and window-frame helpers.
 module Focus::Dsl::WindowFunctions
+  # Returns the row number within the window.
   def row_number : Focus::IntWindowExpression(Int64)
     int_window_function("ROW_NUMBER")
   end
 
+  # Returns the rank of the current row, with gaps for ties.
   def rank : Focus::IntWindowExpression(Int64)
     int_window_function("RANK")
   end
 
+  # Returns the rank of the current row, without gaps for ties.
   def dense_rank : Focus::IntWindowExpression(Int64)
     int_window_function("DENSE_RANK")
   end
 
+  # Returns the relative rank of the current row.
   def percent_rank : Focus::FloatWindowExpression(Float64)
     float_window_function("PERCENT_RANK")
   end
 
+  # Returns the cumulative distribution of the current row.
   def cume_dist : Focus::FloatWindowExpression(Float64)
     float_window_function("CUME_DIST")
   end
@@ -61,10 +67,12 @@ module Focus::Dsl::WindowFunctions
     Focus::FunctionExpression.new("NTH_VALUE", [value, nth] of Focus::Expression)
   end
 
+  # Sets the expressions used to partition a window.
   def partition_by(*exprs : Focus::Expression) : Focus::Window
     Focus::Window.new(partition_by: exprs.to_a(&.as(Focus::Expression)))
   end
 
+  # Sets the ordering used by a window.
   def order_by(*order_bys : Focus::OrderByClause) : Focus::Window
     order_by_list = Focus::OrderByListClause.new(order_bys.to_a)
     Focus::Window.new(order_by: order_by_list)
@@ -90,14 +98,17 @@ module Focus::Dsl::WindowFunctions
     Focus::WindowFrameBound.unbounded_following
   end
 
+  # Creates a ROWS frame bounded by `start_bound` and `end_bound`.
   def rows_between(start_bound : Focus::WindowFrameBound, end_bound : Focus::WindowFrameBound) : Focus::Window
     window_frame(Focus::WindowFrame::Mode::ROWS, start_bound, end_bound)
   end
 
+  # Creates a RANGE frame bounded by `start_bound` and `end_bound`.
   def range_between(start_bound : Focus::WindowFrameBound, end_bound : Focus::WindowFrameBound) : Focus::Window
     window_frame(Focus::WindowFrame::Mode::RANGE, start_bound, end_bound)
   end
 
+  # Creates a GROUPS frame bounded by `start_bound` and `end_bound`.
   def groups_between(start_bound : Focus::WindowFrameBound, end_bound : Focus::WindowFrameBound) : Focus::Window
     window_frame(Focus::WindowFrame::Mode::GROUPS, start_bound, end_bound)
   end

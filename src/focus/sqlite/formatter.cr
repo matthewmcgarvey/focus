@@ -1,3 +1,4 @@
+# SQL formatter for SQLite syntax and parameter placeholders.
 class Focus::SQLite::Formatter < Focus::SqlFormatter
   def visit_expression(expression : Focus::FunctionExpression) : Nil
     case expression.name

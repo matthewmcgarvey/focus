@@ -1,3 +1,4 @@
+# An SQL expression whose value is an array of `T`.
 class Focus::ArrayExpression(T) < Focus::Expression
   def self.new_array_func(func_name, *expressions : Focus::Expression) : Focus::ArrayExpression(T)
     func = Focus::FunctionExpression.new(func_name, expressions.to_a(&.as(Focus::Expression)))

@@ -1,3 +1,4 @@
+# PostgreSQL advisory lock functions.
 module Focus::PG::Dsl::AdvisoryLockFunctions
   # Session-level exclusive advisory lock
   def pg_advisory_lock(key : Focus::IntExpression(Int64)) : Focus::FunctionExpression

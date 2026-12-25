@@ -1,3 +1,4 @@
+# A SQL time-of-day expression.
 class Focus::TimeExpression < Focus::Expression
   include Focus::ExpressionComparisons(Focus::TimeExpression)
 

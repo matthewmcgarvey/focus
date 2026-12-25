@@ -1,3 +1,4 @@
+# Window partitioning, ordering, and frame settings for a window function.
 class Focus::Window
   getter partition_by : Array(Focus::Expression)?
   getter order_by : Focus::OrderByListClause?

@@ -1,3 +1,4 @@
+# PostgreSQL SQL formatting and statement construction.
 class Focus::PG::Dialect < Focus::Dialect
   def initialize
     super(name: "PG", package_name: "pg")

@@ -1,3 +1,4 @@
+# A string SQL expression.
 class Focus::StringExpression < Focus::Expression
   include Focus::ExpressionComparisons(Focus::StringExpression)
 

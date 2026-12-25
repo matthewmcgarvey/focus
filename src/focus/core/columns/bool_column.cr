@@ -1,3 +1,4 @@
+# A boolean table column.
 class Focus::BoolColumn < Focus::BoolExpression
   include Focus::Column
 

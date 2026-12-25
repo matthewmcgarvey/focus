@@ -3,8 +3,8 @@ require "./focus"
 require "./focus/pg"
 require "./focus/sqlite"
 require "./focus/generator/**"
-require "./cli/*"
+require "./focus/cli/*"
 
-main = MainCommand.new
-main.add_command(RunCommand.new)
+main = Focus::CLI::MainCommand.new
+main.add_command(Focus::CLI::RunCommand.new)
 main.execute ARGV

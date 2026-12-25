@@ -1,3 +1,4 @@
+# A timestamp table column without a time zone.
 class Focus::TimestampColumn < Focus::TimestampExpression
   include Focus::Column
 

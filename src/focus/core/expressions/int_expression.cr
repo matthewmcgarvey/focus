@@ -1,3 +1,4 @@
+# An integer SQL expression with the given Crystal type.
 class Focus::IntExpression(INT_TYPE) < Focus::NumericExpression
   include Focus::ExpressionComparisons(Focus::IntExpression(INT_TYPE))
   include Focus::NumericOperations(Focus::IntExpression(INT_TYPE), Focus::IntExpression(INT_TYPE))

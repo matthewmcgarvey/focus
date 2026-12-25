@@ -2,7 +2,9 @@ require "../../../focus/pg"
 require "../../generator/column_type_mapping"
 require "postgis"
 
+# PostGIS expressions, column types, and DSL helpers for PostgreSQL.
 module Focus::PG::PostGIS
+  # Base expression for PostGIS geometry and geography values.
   abstract class SpatialExpression < Focus::Expression
     getter inner : Focus::Expression?
 
@@ -18,6 +20,7 @@ module Focus::PG::PostGIS
     end
   end
 
+  # A PostGIS geometry expression.
   class GeometryExpression < SpatialExpression
   end
 
@@ -32,6 +35,7 @@ module Focus::PG::PostGIS
     end
   end
 
+  # A PostGIS geography expression.
   class GeographyExpression < SpatialExpression
   end
 

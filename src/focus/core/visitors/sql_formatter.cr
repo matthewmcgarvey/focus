@@ -1,3 +1,4 @@
+# Renders a statement tree as SQL and collects bound parameters.
 class Focus::SqlFormatter < Focus::SqlVisitor
   WHITESPACE_BYTE = 32_u8
 
@@ -508,6 +509,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
     raise "should get here. implement #{token.class} handling"
   end
 
+  # Returns the rendered SQL string.
   def to_sql : String
     sql_string_builder.to_s.strip
   end

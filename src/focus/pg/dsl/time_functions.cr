@@ -1,3 +1,4 @@
+# PostgreSQL-specific date and time functions.
 module Focus::PG::Dsl::TimeFunctions
   def current_timestamp : Focus::TimestampTzExpression
     func = Focus::FunctionExpression.new("CURRENT_TIMESTAMP", no_brackets: true)

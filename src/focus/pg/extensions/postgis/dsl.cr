@@ -1,4 +1,5 @@
 module Focus::PG::PostGIS
+  # PostGIS constructors and spatial functions.
   module Dsl
     def geometry(value : ::PostGIS::Point2D) : GeometryLiteral
       GeometryLiteral.new(value, value.srid)

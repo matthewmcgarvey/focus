@@ -1,3 +1,4 @@
+# SQLite SQL formatting and statement construction.
 class Focus::SQLite::Dialect < Focus::Dialect
   def initialize
     super(name: "SQLite", package_name: "sqlite")

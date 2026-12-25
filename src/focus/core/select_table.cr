@@ -1,3 +1,4 @@
+# A SELECT statement exposed as a relation under an alias.
 class Focus::SelectTable
   include Focus::ReadableTable
   include Focus::SerializableTable

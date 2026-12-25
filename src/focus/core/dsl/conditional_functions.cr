@@ -1,4 +1,6 @@
+# SQL conditional expressions, including CASE and NULL-handling functions.
 module Focus::Dsl::ConditionalFunctions
+  # Tests whether the query returns any rows.
   def exists(statement : Focus::SelectStatement) : Focus::BoolExpression
     expression = Focus::PrefixOperatorExpression.new(
       "EXISTS",
@@ -7,6 +9,7 @@ module Focus::Dsl::ConditionalFunctions
     Focus::BoolExpression.new(expression)
   end
 
+  # Tests whether the query returns no rows.
   def not_exists(statement : Focus::SelectStatement) : Focus::BoolExpression
     expression = Focus::PrefixOperatorExpression.new(
       "NOT EXISTS",
@@ -17,11 +20,13 @@ module Focus::Dsl::ConditionalFunctions
 
   # Starts a searched CASE expression. Add further branches with `when` and
   # finish with `else` or `finish`.
+  # Starts a CASE expression with its first WHEN branch.
   def case_when(condition : Focus::BoolExpression, result : Focus::Expression) : Focus::CaseBuilder
     Focus::CaseBuilder.new(condition, result)
   end
 
   # coalesce - Returns first non-null value
+  # Returns the first non-NULL expression.
   def coalesce(first : Focus::IntExpression(T), *rest : Focus::IntExpression(T)) : Focus::IntExpression(T) forall T
     args = [first.as(Focus::Expression)] + rest.to_a.map(&.as(Focus::Expression))
     func = Focus::FunctionExpression.new("COALESCE", args)
@@ -70,6 +75,7 @@ module Focus::Dsl::ConditionalFunctions
   end
 
   # nullif - Returns null if the two arguments are equal
+  # Returns `first` when it differs from `second`, otherwise NULL.
   def nullif(first : Focus::IntExpression(T), second : Focus::IntExpression(T)) : Focus::IntExpression(T) forall T
     func = Focus::FunctionExpression.new("NULLIF", [first.as(Focus::Expression), second.as(Focus::Expression)])
     Focus::IntExpression(T).new(func)
@@ -110,6 +116,7 @@ module Focus::Dsl::ConditionalFunctions
   end
 
   # greatest - Returns the largest value from a list of expressions
+  # Returns the greatest expression value.
   def greatest(first : Focus::IntExpression(T), *rest : Focus::IntExpression(T)) : Focus::IntExpression(T) forall T
     args = [first.as(Focus::Expression)] + rest.to_a.map(&.as(Focus::Expression))
     func = Focus::FunctionExpression.new("GREATEST", args)
@@ -152,6 +159,7 @@ module Focus::Dsl::ConditionalFunctions
   end
 
   # least - Returns the smallest value from a list of expressions
+  # Returns the least expression value.
   def least(first : Focus::IntExpression(T), *rest : Focus::IntExpression(T)) : Focus::IntExpression(T) forall T
     args = [first.as(Focus::Expression)] + rest.to_a.map(&.as(Focus::Expression))
     func = Focus::FunctionExpression.new("LEAST", args)

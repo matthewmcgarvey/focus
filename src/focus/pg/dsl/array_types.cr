@@ -1,3 +1,4 @@
+# PostgreSQL array literal constructors.
 module Focus::PG::Dsl::ArrayTypes
   def bool_array(values : Array(Bool)) : Focus::ArrayExpression(BoolExpression)
     exprs = values.map { |val| self.bool(val) }

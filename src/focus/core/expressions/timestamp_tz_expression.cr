@@ -1,3 +1,4 @@
+# A timestamp SQL expression with a time zone.
 class Focus::TimestampTzExpression < Focus::Expression
   include Focus::ExpressionComparisons(Focus::TimestampTzExpression)
 

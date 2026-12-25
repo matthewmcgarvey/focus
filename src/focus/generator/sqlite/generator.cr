@@ -1,3 +1,4 @@
+# Reads SQLite schema metadata and generates Crystal table definitions.
 class Focus::SQLite::Generator
   def self.from_url(url : String, dest_dir : String, template : Focus::Template) : self
     uri = URI.parse(url)

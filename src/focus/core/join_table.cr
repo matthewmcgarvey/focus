@@ -1,3 +1,4 @@
+# A joined pair of readable relations.
 class Focus::JoinTable
   include Focus::ReadableTable
   include Focus::SerializableTable

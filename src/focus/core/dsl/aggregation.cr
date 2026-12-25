@@ -1,4 +1,6 @@
+# SQL aggregate functions.
 module Focus::Dsl::Aggregation
+  # Counts rows or expression values; supports DISTINCT and FILTER.
   def count(
     expr : Focus::Expression? = nil,
     distinct : Bool = false,
@@ -9,6 +11,7 @@ module Focus::Dsl::Aggregation
     IntWindowExpression(Int32).new(agg)
   end
 
+  # Sums expression values; supports DISTINCT and FILTER.
   def sum(
     expr : Focus::Expression,
     distinct : Bool = false,
@@ -18,6 +21,7 @@ module Focus::Dsl::Aggregation
     IntWindowExpression(Int32).new(agg)
   end
 
+  # Averages expression values; supports DISTINCT and FILTER.
   def avg(
     expr : Focus::Expression,
     distinct : Bool = false,
@@ -27,6 +31,7 @@ module Focus::Dsl::Aggregation
     FloatWindowExpression(Float64).new(agg)
   end
 
+  # Returns the minimum expression value.
   def min(
     expr : Focus::Expression,
     distinct : Bool = false,
@@ -35,6 +40,7 @@ module Focus::Dsl::Aggregation
     AggregateExpression.new("MIN", expr, distinct, filter)
   end
 
+  # Returns the maximum expression value.
   def max(
     expr : Focus::Expression,
     distinct : Bool = false,

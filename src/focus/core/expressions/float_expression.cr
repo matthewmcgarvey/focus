@@ -1,3 +1,4 @@
+# A floating-point SQL expression with the given Crystal type.
 class Focus::FloatExpression(FLOAT_TYPE) < Focus::NumericExpression
   include Focus::ExpressionComparisons(Focus::FloatExpression(FLOAT_TYPE))
   include Focus::NumericOperations(Focus::FloatExpression(FLOAT_TYPE), Focus::NumericExpression)

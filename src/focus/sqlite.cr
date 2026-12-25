@@ -5,6 +5,10 @@ require "./sqlite/statements/dsl/*"
 require "./sqlite/statements/*"
 require "./sqlite/dsl/*"
 
+# SQLite dialect API.
+#
+# Requiring `focus/sqlite` adds SQLite tables, statements, formatters, and DSL
+# helpers to Focus.
 module Focus::SQLite
   extend Focus::Dsl::Aggregation
   extend Focus::Dsl::Columns
@@ -20,32 +24,39 @@ module Focus::SQLite
   extend Focus::SQLite::Dsl::TimeFunctions
   extend Focus::SQLite::Dsl::FullTextSearch
 
+  # Builds a SQLite SELECT projecting the given expressions.
   def self.select(expressions : Array(Focus::Expression)) : Focus::SQLite::SelectStatement
     select_clause = Focus::SelectClause.new(expressions.select(Focus::Expression))
     Focus::SQLite::SelectStatement.new(select_clause)
   end
 
+  # Builds a SQLite SELECT projecting the given expressions.
   def self.select(*fields : Focus::Expression | Array(Focus::Expression)) : Focus::SQLite::SelectStatement
     expressions = fields.to_a.flatten.select(Focus::Expression)
     self.select(expressions)
   end
 
+  # Builds a SQLite SELECT projecting all columns.
   def self.select : Focus::SQLite::SelectStatement
     self.select([Focus::WildcardExpression.new.as(Focus::Expression)])
   end
 
+  # Starts a WITH clause containing the given common table expressions.
   def self.with(*ctes : Focus::CommonTableExpression) : Focus::SQLite::WithStatement
     Focus::SQLite::WithStatement.new(ctes.to_a)
   end
 
+  # Starts a recursive WITH clause.
   def self.with_recursive(*ctes : Focus::CommonTableExpression) : Focus::SQLite::WithStatement
     Focus::SQLite::WithStatement.new(ctes.to_a, recursive: true)
   end
 
+  # Creates a SQLite cast expression.
   def self.cast(expression : Focus::Expression) : Focus::CastExpression
     Focus::CastExpression.new(expression)
   end
 
+  # Evaluates the block with SQLite DSL helpers in scope.
   def self.sql(&)
     with self yield
   end

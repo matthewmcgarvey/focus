@@ -1,4 +1,5 @@
 # These helpers target SQLite's optional FTS5 extension.
+# SQLite FTS5 helper expressions.
 module Focus::SQLite::Dsl::FullTextSearch
   # FTS5 table-wide MATCH must use the virtual table's name, not its alias.
   def match(table : Focus::SQLite::Table, query : Focus::StringExpression) : Focus::BoolExpression

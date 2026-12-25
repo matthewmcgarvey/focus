@@ -1,3 +1,4 @@
+# PostgreSQL UUID functions.
 module Focus::PG::Dsl::UuidFunctions
   def gen_random_uuid : Focus::StringExpression
     func = Focus::FunctionExpression.new("gen_random_uuid", parameters: [] of Focus::Expression)

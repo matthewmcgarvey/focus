@@ -1,3 +1,4 @@
+# SQL formatter for PostgreSQL syntax and parameter placeholders.
 class Focus::PG::Formatter < Focus::SqlFormatter
   property argument_counter = 1
 

@@ -1,3 +1,4 @@
+# PostgreSQL full-text search constructors and operators.
 module Focus::PG::Dsl::FullTextSearch
   def to_tsvector(document : Focus::StringExpression) : Focus::PG::TsvectorExpression
     expression = Focus::FunctionExpression.new("to_tsvector", [document] of Focus::Expression)

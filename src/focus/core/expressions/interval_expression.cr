@@ -1,3 +1,4 @@
+# A SQL interval expression.
 class Focus::IntervalExpression < Focus::Expression
   include Focus::ExpressionComparisons(Focus::IntervalExpression)
 

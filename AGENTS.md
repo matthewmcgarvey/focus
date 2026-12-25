@@ -49,6 +49,11 @@ shards build
 crystal build src/cli.cr
 ```
 
+### Generate API Documentation
+```bash
+crystal docs
+```
+
 ### Generate Table Code from Schema
 ```bash
 make gen-sqlite    # Generate SQLite tables
@@ -62,10 +67,10 @@ make gen-all       # Generate both
 src/
 ├── focus.cr                  # Public core-library entry point
 ├── cli.cr                    # CLI entry point; intentionally loads both dialects
-├── cli/                      # CLI commands
 └── focus/
     ├── core.cr               # Loads the dialect-agnostic core implementation
     ├── core/                 # Core expressions, clauses, statements, DSL, visitors
+    ├── cli/                  # Focus::CLI command classes
     ├── generator/            # Schema introspection and code generation
     ├── pg.cr                 # PostgreSQL entry point (Focus::PG)
     ├── pg/                   # PostgreSQL implementation and PostGIS extension
