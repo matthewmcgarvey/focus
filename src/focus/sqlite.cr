@@ -18,6 +18,7 @@ module Focus::SQLite
   extend Focus::Dsl::TableFunctions
   extend Focus::SQLite::Dsl::Types
   extend Focus::SQLite::Dsl::TimeFunctions
+  extend Focus::SQLite::Dsl::FullTextSearch
 
   def self.select(expressions : Array(Focus::Expression)) : Focus::SQLite::SelectStatement
     select_clause = Focus::SelectClause.new(expressions.select(Focus::Expression))
