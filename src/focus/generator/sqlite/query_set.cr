@@ -38,12 +38,20 @@ class Focus::SQLite::QuerySet < Focus::Generator::QuerySet
 
   def get_table_columns_metadata(db : Focus::DBConn, table_name : String) : Array(Focus::Generator::Metadata::Column)
     query = "SELECT * FROM pragma_table_xinfo(?);"
-    result_type = {cid: Int32, name: String, type: String, not_null: Int32, dflt_value: String?, pk: Int32}
+    result_type = {
+      cid:        Int32,
+      name:       String,
+      type:       String,
+      not_null:   Int32,
+      dflt_value: String?,
+      pk:         Int32,
+      hidden:     Int32,
+    }
     results = db.query_all(query, args: [table_name], as: result_type)
 
     results.map do |result|
       column_type = result[:type].split("(").first.strip
-      is_generated = false
+      is_generated = result[:hidden] == 2 || result[:hidden] == 3
       has_default = !result[:dflt_value].nil?
 
       data_type = Focus::Generator::Metadata::Column::DataType.new(
