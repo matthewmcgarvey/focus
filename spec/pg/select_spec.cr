@@ -134,7 +134,7 @@ describe "PG Select" do
       SELECT DISTINCT ON (employees.department_id) employees.department_id, employees.name
       FROM employees
       ORDER BY employees.department_id ASC, employees.id ASC
-    SQL
+      SQL
     stmt.to_sql.should eq(expected_sql)
 
     result = stmt.query_all(PG_DATABASE, as: {Int32, String})
@@ -210,7 +210,7 @@ describe "PG Select" do
       SELECT * FROM departments WHERE departments.id IN
       (SELECT employees.department_id FROM employees WHERE employees.salary > $1)
       ORDER BY departments.id ASC
-    SQL
+      SQL
     departments.to_sql.should eq(expected_sql)
   end
 
@@ -225,7 +225,7 @@ describe "PG Select" do
       SELECT e.name FROM employees e
       WHERE e.salary > $1
       ORDER BY e.id ASC
-    SQL
+      SQL
     sql.to_sql.should eq(expected_sql)
   end
 
@@ -245,7 +245,7 @@ describe "PG Select" do
         GROUP BY employees.department_id
         HAVING employee_count > $1) dept_counts
       ORDER BY dept_counts.employee_count DESC
-    SQL
+      SQL
     query.to_sql.should eq(expected_sql)
   end
 
@@ -308,6 +308,6 @@ describe "PG Select" do
       Focus::PG.select(bool(false).and(bool(false).or(bool(true))))
     end
     stmt.to_sql.should eq("SELECT $1 AND ($2 OR $3)")
-    stmt.query_one(PG_DATABASE, as: Bool).should eq(false)
+    stmt.query_one(PG_DATABASE, as: Bool).should be_false
   end
 end

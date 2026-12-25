@@ -9,7 +9,7 @@ describe Focus::PG::SetStatement do
         SELECT departments.name FROM departments WHERE departments.name = $1
         UNION
         SELECT departments.name FROM departments WHERE departments.name = $2
-      SQL
+        SQL
       names = query.query_all(PG_DATABASE, as: String)
       names.sort.should eq(["tech", "finance"].sort)
     end
@@ -27,7 +27,7 @@ describe Focus::PG::SetStatement do
         ORDER BY name DESC
         LIMIT $3
         OFFSET $4
-      SQL
+        SQL
       names = query.query_all(PG_DATABASE, as: String)
       names.should eq(["finance"])
     end
@@ -41,7 +41,7 @@ describe Focus::PG::SetStatement do
         SELECT departments.name FROM departments
         UNION ALL
         SELECT departments.name FROM departments
-      SQL
+        SQL
       names = query.query_all(PG_DATABASE, as: String)
       names.sort.should eq(["tech", "finance", "tech", "finance"].sort)
     end
@@ -69,7 +69,7 @@ describe Focus::PG::SetStatement do
         FROM flights
         INNER JOIN aircrafts ON aircrafts.id = flights.aircraft_id
         WHERE flights.status = $2
-      SQL
+        SQL
       args.should eq(["delayed", "scheduled"])
       tail_numbers = query.query_all(PG_DATABASE, as: String)
       tail_numbers.sort.should eq(["N404FX", "N202FX"].sort)
@@ -84,7 +84,7 @@ describe Focus::PG::SetStatement do
         SELECT departments.name FROM departments
         INTERSECT ALL
         SELECT departments.name FROM departments
-      SQL
+        SQL
       names = query.query_all(PG_DATABASE, as: String)
       names.sort.should eq(["tech", "finance"].sort)
     end
@@ -106,7 +106,7 @@ describe Focus::PG::SetStatement do
         SELECT employees.id
         FROM employees
         WHERE employees.salary > $1
-      SQL
+        SQL
       ids = query.query_all(PG_DATABASE, as: Int32)
       ids.should eq([1])
     end
@@ -120,7 +120,7 @@ describe Focus::PG::SetStatement do
         SELECT departments.name FROM departments
         EXCEPT ALL
         SELECT departments.name FROM departments
-      SQL
+        SQL
       query.query_all(PG_DATABASE, as: String).should be_empty
     end
   end

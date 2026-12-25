@@ -16,7 +16,7 @@ describe "SQLite conditional functions" do
     stmt = Focus::SQLite.select(greatest, least)
     stmt.to_sql.should eq(formatted(<<-SQL))
       SELECT MAX(COALESCE(?, NULL, ?), COALESCE(NULL, ?, ?), COALESCE(?, ?, NULL)), MIN(COALESCE(?, NULL, ?), COALESCE(NULL, ?, ?), COALESCE(?, ?, NULL))
-    SQL
+      SQL
     stmt.query_one(SQLITE_DATABASE, as: {Int32, Int32}).should eq({5, 3})
   end
 
@@ -27,7 +27,7 @@ describe "SQLite conditional functions" do
     stmt = Focus::SQLite.select(greatest, least)
     stmt.to_sql.should eq(formatted(<<-SQL))
       SELECT MAX(COALESCE(NULL, NULL), COALESCE(NULL, NULL)), MIN(COALESCE(NULL, NULL), COALESCE(NULL, NULL))
-    SQL
+      SQL
     stmt.query_one(SQLITE_DATABASE, as: {Int32?, Int32?}).should eq({nil, nil})
   end
 end

@@ -31,7 +31,7 @@ describe Focus::PG::PostGIS do
       SELECT airport_locations.airport_id, ST_X(airport_locations.location), ST_Y(airport_locations.location)
       FROM airport_locations
       WHERE airport_locations.airport_id = $1
-    SQL
+      SQL
 
     result = query.query_one(PG_DATABASE, as: {Int32, Float64, Float64})
     result[0].should eq(1)

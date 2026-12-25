@@ -30,7 +30,7 @@ describe "PG Delete" do
         DELETE FROM employees
         USING departments
         WHERE (employees.department_id = departments.id) AND (departments.name = $1)
-      SQL
+        SQL
       stmt.exec(conn)
 
       Employees.select(Focus::PG.count(Employees.id)).query_one(conn, Int64).should eq(2)

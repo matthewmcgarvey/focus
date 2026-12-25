@@ -37,7 +37,7 @@ describe "window functions" do
     expected_sql = formatted(<<-SQL)
       SELECT employees.name, ROW_NUMBER() OVER (ORDER BY employees.name ASC), LAG(employees.name) OVER (ORDER BY employees.name ASC)
       FROM employees
-    SQL
+      SQL
     stmt.to_sql.should eq(expected_sql)
 
     results = stmt.query_all(SQLITE_DATABASE, as: {String, Int64, String?})
@@ -69,7 +69,7 @@ describe "window functions" do
     expected_sql = formatted(<<-SQL)
       SELECT employees.department_id, AVG(employees.salary) OVER (PARTITION BY employees.department_id)
       FROM employees
-    SQL
+      SQL
     stmt.to_sql.should eq(expected_sql)
     results = stmt.query_all(SQLITE_DATABASE, as: {department_id: Int32, avg_salary: Float64})
     results.find! { |result| result[:department_id] == 1 }[:avg_salary].to_f.should eq(75.0)
@@ -84,7 +84,7 @@ describe "window functions" do
     expected_sql = formatted(<<-SQL)
       SELECT employees.name, SUM(employees.salary) OVER (ORDER BY employees.name ASC)
       FROM employees
-    SQL
+      SQL
     stmt.to_sql.should eq(expected_sql)
     results = stmt.query_all(SQLITE_DATABASE, as: {String, Int32})
     results.should eq([
@@ -107,7 +107,7 @@ describe "window functions" do
     expected_sql = formatted(<<-SQL)
       SELECT employees.department_id, employees.name, SUM(employees.salary) OVER (PARTITION BY employees.department_id ORDER BY employees.name ASC)
       FROM employees
-    SQL
+      SQL
     stmt.to_sql.should eq(expected_sql)
 
     results = stmt.query_all(SQLITE_DATABASE, as: {Int32, String, Int32})
@@ -135,7 +135,7 @@ describe "window functions" do
         SUM(employees.salary) OVER (ORDER BY employees.name ASC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
         SUM(employees.salary) OVER (ORDER BY employees.name ASC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
       FROM employees
-    SQL
+      SQL
     results = stmt.query_all(SQLITE_DATABASE, as: {String, Int32, Int32, Int32})
     results.map { |row| {row[1], row[2], row[3]} }.should eq([
       {50, 50, 50},
@@ -155,7 +155,7 @@ describe "window functions" do
     stmt.to_sql.should eq(formatted(<<-SQL))
       SELECT employees.name, SUM(employees.salary) OVER (ORDER BY employees.name ASC ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
       FROM employees
-    SQL
+      SQL
     results = stmt.query_all(SQLITE_DATABASE, as: {String, Int32})
     results.should eq([
       {"marry", 150},

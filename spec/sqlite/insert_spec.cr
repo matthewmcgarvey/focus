@@ -39,7 +39,7 @@ describe "SQLite Insert" do
           INSERT INTO departments (id, name, location)
           VALUES (?, ?, ?)
           ON CONFLICT DO NOTHING
-        SQL
+          SQL
         stmt.exec(conn)
 
         department_names = Departments.select(Departments.name).query_all(conn, as: String)
@@ -58,7 +58,7 @@ describe "SQLite Insert" do
         statement.to_sql.should eq(formatted(<<-SQL))
           INSERT OR REPLACE INTO departments (id, name, location)
           VALUES (?, ?, ?)
-        SQL
+          SQL
         statement.exec(conn)
 
         Departments.select(Departments.name, Departments.location)
@@ -77,7 +77,7 @@ describe "SQLite Insert" do
         statement.to_sql.should eq(formatted(<<-SQL))
           INSERT OR IGNORE INTO departments (id, name, location)
           VALUES (?, ?, ?)
-        SQL
+          SQL
         statement.exec(conn)
 
         Departments.select(Departments.name, Departments.location)

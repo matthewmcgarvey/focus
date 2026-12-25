@@ -17,7 +17,7 @@ class Focus::SQLite::QuerySet < Focus::Generator::QuerySet
       FROM sqlite_master
       WHERE type=? AND name != 'sqlite_sequence'
       ORDER BY name;
-    SQL
+      SQL
 
     table_type_str = case table_type
                      when .base_table?

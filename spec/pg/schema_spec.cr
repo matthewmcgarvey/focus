@@ -79,7 +79,7 @@ describe "PG Queries with schema" do
         SELECT p.name, p.price FROM inventory.products p
         WHERE p.is_active = $1
         ORDER BY p.price ASC
-      SQL
+        SQL
       stmt.to_sql.should eq(expected_sql)
 
       results = stmt.query_all(PG_DATABASE, as: {name: String, price: Float64})

@@ -15,7 +15,7 @@ module Focus::Column
   end
 
   def from(table : Focus::SelectTable) : self
-    col = self.class.new(self.column_name, self.table_name)
+    col = self.class.new(column_name, table_name)
     col.subquery = table
     col
   end

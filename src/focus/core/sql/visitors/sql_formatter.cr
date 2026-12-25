@@ -85,7 +85,7 @@ class Focus::SqlFormatter < Focus::SqlVisitor
   end
 
   protected def quoted(str : String)
-    %["#{str}"]
+    %("#{str}")
   end
 
   protected def wrap_in_parens(&)

@@ -12,7 +12,7 @@ abstract class Focus::UpdateStatement < Focus::Statement
   # Assigns a column from an expression or subquery.
   def set(column : Focus::Column, expr : Focus::Expression | Focus::SelectStatement) : self
     @set_clause ||= Focus::SetClause.new
-    clause = self.set_clause
+    clause = set_clause
     raise "unreachable" if clause.nil?
 
     col_token = Focus::ColumnToken.new(column.column_name)

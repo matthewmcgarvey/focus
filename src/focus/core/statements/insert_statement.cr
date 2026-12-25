@@ -13,7 +13,7 @@ abstract class Focus::InsertStatement < Focus::Statement
   # Adds a VALUES row to the insert.
   def values(*raw_values) : self
     @values_clause ||= Focus::ValuesClause.new
-    clause = self.values_clause
+    clause = values_clause
     raise "unreachable" if clause.nil?
 
     row = [] of Focus::Expression

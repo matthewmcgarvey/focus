@@ -26,7 +26,7 @@ module Focus::Generator
       def schema_name_str : String
         case @schema_name
         when nil, "public" then "nil"
-        else                    %["#{@schema_name}"]
+        else                    %("#{@schema_name}")
         end
       end
 

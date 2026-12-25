@@ -201,7 +201,7 @@ describe "SQLite Select" do
       SELECT * FROM departments WHERE departments.id IN
       (SELECT employees.department_id FROM employees WHERE employees.salary > ?)
       ORDER BY departments.id ASC
-    SQL
+      SQL
     departments.to_sql.should eq(expected_sql)
   end
 
@@ -216,7 +216,7 @@ describe "SQLite Select" do
       SELECT e.name FROM employees e
       WHERE e.salary > ?
       ORDER BY e.id ASC
-    SQL
+      SQL
     sql.to_sql.should eq(expected_sql)
   end
 
@@ -236,7 +236,7 @@ describe "SQLite Select" do
         GROUP BY employees.department_id
         HAVING employee_count > ?) dept_counts
       ORDER BY dept_counts.employee_count DESC
-    SQL
+      SQL
     query.to_sql.should eq(expected_sql)
   end
 
@@ -277,7 +277,7 @@ describe "SQLite Select" do
       LEFT JOIN employees e ON d.id = e.department_id
       GROUP BY d.id, d.name
       ORDER BY total_salary DESC
-    SQL
+      SQL
 
     query.to_sql.should eq(expected_sql)
 

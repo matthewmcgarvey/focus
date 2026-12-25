@@ -110,7 +110,7 @@ describe "PG Insert" do
           ON CONFLICT (id) DO UPDATE
           SET name = $4
           RETURNING departments.name
-        SQL
+          SQL
 
         name = stmt.query_one(conn, String)
         name.should eq("hr")
@@ -131,7 +131,7 @@ describe "PG Insert" do
           ON CONFLICT (id) DO UPDATE
           SET name = excluded.name
           RETURNING departments.name
-        SQL
+          SQL
 
         name = stmt.query_one(conn, String)
         name.should eq("marketing")
@@ -150,10 +150,10 @@ describe "PG Insert" do
           VALUES ($1, $2, $3)
           ON CONFLICT (id) DO NOTHING
           RETURNING departments.name
-        SQL
+          SQL
 
         name = stmt.query_one?(conn, String)
-        name.should eq(nil)
+        name.should be_nil
       end
     end
   end

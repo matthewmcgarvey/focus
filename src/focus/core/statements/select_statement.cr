@@ -45,7 +45,7 @@ abstract class Focus::SelectStatement < Focus::Statement
   # Adds one or more ORDER BY expressions.
   def order_by(*clauses : Focus::OrderByClause) : self
     self.order_by_clauses ||= Focus::OrderByListClause.new
-    if list = self.order_by_clauses
+    if list = order_by_clauses
       clauses.each do |clause|
         list.order_bys << clause
       end

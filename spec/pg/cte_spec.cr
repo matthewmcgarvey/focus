@@ -15,7 +15,7 @@ describe "common table expressions" do
       SELECT employees.name, managers.name AS manager_name
       FROM employees
       INNER JOIN managers ON managers.id = employees.manager_id
-    SQL
+      SQL
     query.to_sql.should eq(formatted(expected_sql))
     results = query.query_all(PG_DATABASE, {String, String})
     results.should eq([{"marry", "vince"}, {"penny", "tom"}])

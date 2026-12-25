@@ -9,7 +9,7 @@ describe Focus::SQLite::SetStatement do
         SELECT departments.name FROM departments WHERE departments.name = ?
         UNION
         SELECT departments.name FROM departments WHERE departments.name = ?
-      SQL
+        SQL
       names = query.query_all(SQLITE_DATABASE, as: String)
       names.sort.should eq(["tech", "finance"].sort)
     end
@@ -27,7 +27,7 @@ describe Focus::SQLite::SetStatement do
         ORDER BY name DESC
         LIMIT ?
         OFFSET ?
-      SQL
+        SQL
       names = query.query_all(SQLITE_DATABASE, as: String)
       names.should eq(["finance"])
     end
@@ -41,7 +41,7 @@ describe Focus::SQLite::SetStatement do
         SELECT departments.name FROM departments
         UNION ALL
         SELECT departments.name FROM departments
-      SQL
+        SQL
       names = query.query_all(SQLITE_DATABASE, as: String)
       names.sort.should eq(["tech", "finance", "tech", "finance"].sort)
     end
@@ -69,7 +69,7 @@ describe Focus::SQLite::SetStatement do
         FROM flights
         INNER JOIN aircrafts ON aircrafts.id = flights.aircraft_id
         WHERE flights.status = ?
-      SQL
+        SQL
       args.should eq(["delayed", "scheduled"])
       tail_numbers = query.query_all(SQLITE_DATABASE, as: String)
       tail_numbers.sort.should eq(["N404FX", "N202FX"].sort)
@@ -92,7 +92,7 @@ describe Focus::SQLite::SetStatement do
         SELECT employees.id
         FROM employees
         WHERE employees.salary > ?
-      SQL
+        SQL
       ids = query.query_all(SQLITE_DATABASE, as: Int32)
       ids.should eq([1])
     end

@@ -45,7 +45,7 @@ describe "PG JSONB Select" do
     stmt.to_sql.should eq(%(SELECT passengers.preferences -> $1 FROM passengers WHERE passengers.first_name = $2))
     # -> returns jsonb, which PG driver returns as JSON::PullParser or string representation
     result = stmt.query_one(PG_DATABASE, as: JSON::Any)
-    result.as_bool.should eq(true)
+    result.as_bool.should be_true
   end
 
   it "selects rows with null jsonb values using is_null" do

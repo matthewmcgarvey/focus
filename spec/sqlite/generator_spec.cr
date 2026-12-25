@@ -10,7 +10,7 @@ describe Focus::SQLite::QuerySet do
           virtual_value INTEGER GENERATED ALWAYS AS (source * 2) VIRTUAL,
           stored_value INTEGER GENERATED ALWAYS AS (source + 1) STORED
         )
-      SQL
+        SQL
 
       columns = Focus::SQLite::QuerySet.new(connection)
         .get_table_columns_metadata(connection, "focus_generated_columns_spec")

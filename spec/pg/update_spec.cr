@@ -56,7 +56,7 @@ describe "PG Update" do
         UPDATE employees SET job = departments.name
         FROM departments
         WHERE (employees.department_id = departments.id) AND (employees.id = $1)
-      SQL
+        SQL
       stmt.exec(conn)
 
       Employees.select(Employees.job).where(Employees.id.eq(Focus::PG.int32(1))).query_one(conn, String).should eq("tech")
