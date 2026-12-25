@@ -20,6 +20,7 @@ describe "Focus dialect-aware relation selection" do
         ["person@example.test", "person@example.test"] of DB::Any,
       }
     )
+    users.lock.in_access_share.to_sql.should eq("LOCK TABLE users IN ACCESS SHARE MODE")
 
     roles = Focus::PG::Table.new(nil, "roles", nil, [] of Focus::Expression)
     join = users.inner_join(roles)

@@ -9,6 +9,10 @@ class Focus::PG::Table < Focus::Table
     Focus::PG.select.from(self)
   end
 
+  def lock : Focus::PG::LockStatement
+    Focus::PG::LockStatement.new(self)
+  end
+
   def xmin : Focus::PG::XidColumn
     Focus::PG::XidColumn.new("xmin", system_column_table_name)
   end
