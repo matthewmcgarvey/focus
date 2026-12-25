@@ -1,9 +1,22 @@
 require "../focus"
 require "sqlite3"
-require "./sqlite/*"
-require "./sqlite/statements/dsl/*"
-require "./sqlite/statements/*"
-require "./sqlite/dsl/*"
+
+# SQLite dialect primitives, statements, and DSL helpers.
+require "./sqlite/sql/dialect"
+require "./sqlite/sql/formatter"
+require "./sqlite/statements/statement"
+require "./sqlite/tables/table"
+require "./sqlite/statements/delete_statement"
+require "./sqlite/statements/explain_statement"
+require "./sqlite/statements/insert_statement"
+require "./sqlite/statements/select_statement"
+require "./sqlite/statements/set_statement"
+require "./sqlite/statements/update_statement"
+require "./sqlite/statements/with_statement"
+require "./sqlite/dsl/full_text_search"
+require "./sqlite/dsl/table_functions"
+require "./sqlite/dsl/time_functions"
+require "./sqlite/dsl/types"
 
 # SQLite dialect API.
 #

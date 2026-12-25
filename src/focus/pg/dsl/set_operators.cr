@@ -1,4 +1,4 @@
-module Focus::PG::Statements::Dsl::SetOperators
+module Focus::PG::Dsl::SetOperators
   def intersect_all(rhs : Focus::SelectStatement) : Focus::SetStatement
     Focus::PG::SetStatement.new(:intersect_all, self, rhs)
   end

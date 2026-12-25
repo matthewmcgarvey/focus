@@ -1,7 +1,7 @@
 class Focus::PG::SelectStatement < Focus::SelectStatement
   include Focus::PG::Statement
   include Focus::Dsl::SetOperators
-  include Focus::PG::Statements::Dsl::SetOperators
+  include Focus::PG::Dsl::SetOperators
 
   property for_clause : Focus::ForClause?
 

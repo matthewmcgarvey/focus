@@ -1,11 +1,37 @@
 require "../focus"
 require "pg"
 require "uuid"
-require "./pg/*"
-require "./pg/statements/dsl/*"
-require "./pg/statements/*"
-require "./pg/expressions/*"
-require "./pg/dsl/*"
+
+# PostgreSQL dialect primitives and statement implementations.
+require "./pg/sql/dialect"
+require "./pg/sql/formatter"
+require "./pg/statements/statement"
+require "./pg/columns/system_columns"
+require "./pg/tables/table"
+require "./pg/dsl/set_operators"
+require "./pg/statements/delete_statement"
+require "./pg/statements/explain_statement"
+require "./pg/statements/insert_statement"
+require "./pg/statements/lock_statement"
+require "./pg/statements/select_statement"
+require "./pg/statements/set_statement"
+require "./pg/statements/update_statement"
+require "./pg/statements/with_statement"
+
+# PostgreSQL expressions and DSL helpers.
+require "./pg/expressions/array_access_expression"
+require "./pg/expressions/cast_expression"
+require "./pg/expressions/full_text_search_expression"
+require "./pg/dsl/advisory_lock_functions"
+require "./pg/dsl/aggregation"
+require "./pg/dsl/array_functions"
+require "./pg/dsl/array_types"
+require "./pg/dsl/columns"
+require "./pg/dsl/full_text_search"
+require "./pg/dsl/table_functions"
+require "./pg/dsl/time_functions"
+require "./pg/dsl/types"
+require "./pg/dsl/uuid_functions"
 
 # PostgreSQL dialect API.
 #
