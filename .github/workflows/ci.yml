@@ -75,7 +75,7 @@ jobs:
         run: ./bin/ameba
 
       - name: Build CLI
-        run: shards build
+        run: shards build focus
 
       - name: Stop database containers
         if: always()
