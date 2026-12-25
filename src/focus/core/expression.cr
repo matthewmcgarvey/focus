@@ -63,15 +63,15 @@ abstract class Focus::Expression
     Focus::BoolExpression.new(binary)
   end
 
-  # ameba:disable Naming/PredicateName
   # Tests whether this expression is SQL `NULL`.
+  # ameba:disable Naming/PredicateName
   def is_null : Focus::BoolExpression
     postfix = Focus::PostfixOperatorExpression.new(self, "IS NULL")
     Focus::BoolExpression.new(postfix)
   end
 
-  # ameba:disable Naming/PredicateName
   # Tests whether this expression is not SQL `NULL`.
+  # ameba:disable Naming/PredicateName
   def is_not_null : Focus::BoolExpression
     postfix = Focus::PostfixOperatorExpression.new(self, "IS NOT NULL")
     Focus::BoolExpression.new(postfix)
