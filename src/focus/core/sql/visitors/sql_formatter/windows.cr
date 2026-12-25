@@ -10,5 +10,4 @@ module Focus::SqlFormatterWindows
       write "#{frame.mode} BETWEEN #{frame.start_bound.to_sql} AND #{frame.end_bound.to_sql} "
     end
   end
-
 end

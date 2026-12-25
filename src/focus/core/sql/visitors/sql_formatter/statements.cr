@@ -27,5 +27,4 @@ module Focus::SqlFormatterStatements
     self.statement_type = statement.statement_type
     statement.ordered_clauses.each(&.accept(self))
   end
-
 end

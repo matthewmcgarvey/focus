@@ -82,5 +82,4 @@ module Focus::SqlFormatterTables
   def visit_table(table : Focus::SerializableTable) : Nil
     raise "shouldn't get here. implement #{table.class} handling"
   end
-
 end

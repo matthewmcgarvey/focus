@@ -154,5 +154,4 @@ module Focus::SqlFormatterClauses
   def visit_clause(clause : Focus::Clause) : Nil
     raise "shouldn't get here. implement #{clause.class} handling"
   end
-
 end

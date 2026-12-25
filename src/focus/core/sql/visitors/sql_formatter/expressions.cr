@@ -180,5 +180,4 @@ module Focus::SqlFormatterExpressions
   def visit_expression(expression : Focus::Expression) : Nil
     raise "shouldn't get here. implement visit_expression for #{expression.class}"
   end
-
 end

@@ -11,5 +11,4 @@ module Focus::SqlFormatterColumns
     write_identifier(column.column_name)
     write " "
   end
-
 end

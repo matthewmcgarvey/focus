@@ -8,5 +8,4 @@ module Focus::SqlFormatterTokens
   def visit_token(token : Focus::Token) : Nil
     raise "should get here. implement #{token.class} handling"
   end
-
 end

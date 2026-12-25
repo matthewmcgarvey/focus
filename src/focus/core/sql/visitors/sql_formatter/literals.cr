@@ -11,5 +11,4 @@ module Focus::SqlFormatterLiterals
       parameters << literal.value
     end
   end
-
 end
