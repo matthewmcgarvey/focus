@@ -11,7 +11,3 @@ module Focus::PG::ReadableTable
     Focus::PG::LockStatement.new(self)
   end
 end
-
-module Focus::ReadableTable
-  include Focus::PG::ReadableTable
-end

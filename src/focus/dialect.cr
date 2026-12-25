@@ -8,4 +8,12 @@ abstract class Focus::Dialect
   def formatter : Focus::SqlFormatter
     Focus::SqlFormatter.new
   end
+
+  def select(fields : Array(Focus::Expression)) : Focus::SelectStatement
+    raise NotImplementedError.new("#{name} dialect does not implement SELECT construction")
+  end
+
+  def select : Focus::SelectStatement
+    self.select([] of Focus::Expression)
+  end
 end

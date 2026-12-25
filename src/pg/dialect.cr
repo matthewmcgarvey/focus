@@ -6,4 +6,12 @@ class Focus::PG::Dialect < Focus::Dialect
   def formatter : Focus::SqlFormatter
     Focus::PG::Formatter.new
   end
+
+  def select(fields : Array(Focus::Expression)) : Focus::SelectStatement
+    Focus::PG.select(fields)
+  end
+
+  def select : Focus::SelectStatement
+    Focus::PG.select
+  end
 end

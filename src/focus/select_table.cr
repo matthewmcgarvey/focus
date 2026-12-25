@@ -7,4 +7,8 @@ class Focus::SelectTable
 
   def initialize(@statement : Focus::SelectStatement | Focus::SetStatement, @alias : String)
   end
+
+  def dialect : Focus::Dialect
+    statement.dialect
+  end
 end

@@ -1,4 +1,15 @@
 module Focus::ReadableTable
+  abstract def dialect : Focus::Dialect
+
+  def select(*fields : Focus::Expression | Array(Focus::Expression)) : Focus::SelectStatement
+    expressions = fields.to_a.flatten.select(Focus::Expression)
+    dialect.select(expressions).from(self)
+  end
+
+  def select : Focus::SelectStatement
+    dialect.select.from(self)
+  end
+
   def join(right : Focus::ReadableTable, on : Focus::BoolExpression? = nil) : Focus::JoinTable
     inner_join(right, on)
   end

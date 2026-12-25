@@ -7,7 +7,3 @@ module Focus::SQLite::ReadableTable
     Focus::SQLite.select.from(self)
   end
 end
-
-module Focus::ReadableTable
-  include Focus::SQLite::ReadableTable
-end
