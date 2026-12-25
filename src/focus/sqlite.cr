@@ -1,9 +1,9 @@
 require "../focus"
 require "sqlite3"
-require "../sqlite/*"
-require "../sqlite/statements/dsl/*"
-require "../sqlite/statements/*"
-require "../sqlite/dsl/*"
+require "./sqlite/*"
+require "./sqlite/statements/dsl/*"
+require "./sqlite/statements/*"
+require "./sqlite/dsl/*"
 
 module Focus::SQLite
   extend Focus::Dsl::Aggregation

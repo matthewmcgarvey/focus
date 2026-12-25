@@ -2,7 +2,7 @@ require "cling"
 require "./focus"
 require "./focus/pg"
 require "./focus/sqlite"
-require "./generator/**"
+require "./focus/generator/**"
 require "./cli/*"
 
 main = MainCommand.new

@@ -1,6 +1,6 @@
 require "./spec_helper"
 require "../src/focus/pg"
-require "../src/pg/extensions/postgis"
+require "../src/focus/pg/extensions/postgis"
 require "./fixtures/pg/gen/test/public/**"
 require "./fixtures/pg/gen/test/inventory/**"
 

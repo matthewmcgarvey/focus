@@ -8,7 +8,7 @@
 Naming/AccessorMethodName:
   Description: Makes sure that accessor methods are named properly
   Excluded:
-  - src/generator/sqlite/query_set.cr
+  - src/focus/generator/sqlite/query_set.cr
   Enabled: true
   Severity: Convention
 

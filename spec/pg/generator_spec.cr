@@ -1,7 +1,7 @@
 require "../pg_spec_helper"
-require "../../src/generator/metadata/*"
-require "../../src/generator/query_set"
-require "../../src/generator/pg/query_set"
+require "../../src/focus/generator/metadata/*"
+require "../../src/focus/generator/query_set"
+require "../../src/focus/generator/pg/query_set"
 
 describe Focus::PG::QuerySet do
   it "includes materialized views only in view metadata" do

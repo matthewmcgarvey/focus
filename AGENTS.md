@@ -279,8 +279,8 @@ spec/
 |--------------|----------|-------------|
 | `Focus` | `src/focus.cr` | Main module, defines VERSION and DBConn alias |
 | `Focus::Table` | `src/focus/table.cr` | Abstract base class for tables |
-| `Focus::SQLite::Table` | `src/sqlite/table.cr` | SQLite table class |
-| `Focus::PG::Table` | `src/pg/table.cr` | PostgreSQL table class |
+| `Focus::SQLite::Table` | `src/focus/sqlite/table.cr` | SQLite table class |
+| `Focus::PG::Table` | `src/focus/pg/table.cr` | PostgreSQL table class |
 | `Focus::Expression` | `src/focus/expression.cr` | Abstract base for all expressions |
 | `Focus::Column` | `src/focus/column.cr` | Module included by column types |
 | `Focus::Statement` | `src/focus/statement.cr` | Abstract base for statements |
