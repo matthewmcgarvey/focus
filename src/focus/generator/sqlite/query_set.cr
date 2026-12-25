@@ -51,20 +51,20 @@ class Focus::SQLite::QuerySet < Focus::Generator::QuerySet
 
     results.map do |result|
       column_type = result[:type].split("(").first.strip
-      is_generated = result[:hidden] == 2 || result[:hidden] == 3
+      generated = result[:hidden] == 2 || result[:hidden] == 3
       has_default = !result[:dflt_value].nil?
 
       data_type = Focus::Generator::Metadata::Column::DataType.new(
         name: column_type,
         kind: "base",
-        is_unsigned: false
+        unsigned: false
       )
 
       Focus::Generator::Metadata::Column.new(
         name: result[:name],
-        is_primary_key: result[:pk] != 0,
-        is_nullable: result[:not_null] != 1,
-        is_generated: is_generated,
+        primary_key: result[:pk] != 0,
+        nullable: result[:not_null] != 1,
+        generated: generated,
         has_default: has_default,
         data_type: data_type
       )

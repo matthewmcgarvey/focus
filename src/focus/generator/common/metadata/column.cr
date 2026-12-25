@@ -4,10 +4,10 @@ module Focus::Generator
       class DataType
         getter name : String
         getter kind : String
-        getter? is_unsigned : Bool
+        getter? unsigned : Bool
         getter dimensions : Int32
 
-        def initialize(@name, @kind, @is_unsigned, @dimensions = 0)
+        def initialize(@name, @kind, @unsigned, @dimensions = 0)
         end
 
         def array? : Bool
@@ -20,14 +20,14 @@ module Focus::Generator
       end
 
       getter name : String
-      getter? is_primary_key : Bool
-      getter? is_nullable : Bool
-      getter? is_generated : Bool
+      getter? primary_key : Bool
+      getter? nullable : Bool
+      getter? generated : Bool
       getter? has_default : Bool
       getter data_type : DataType
       getter comment : String?
 
-      def initialize(@name, @is_primary_key, @is_nullable, @is_generated, @has_default, @data_type, @comment = nil)
+      def initialize(@name, @primary_key, @nullable, @generated, @has_default, @data_type, @comment = nil)
       end
     end
   end

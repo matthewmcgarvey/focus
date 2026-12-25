@@ -86,15 +86,15 @@ class Focus::PG::QuerySet < Focus::Generator::QuerySet
       Focus::Generator::Metadata::Column.new(
         name: result.read(String),
         comment: result.read(String?),
-        is_primary_key: result.read(Bool),
-        is_nullable: result.read(Bool),
-        is_generated: result.read(Bool),
+        primary_key: result.read(Bool),
+        nullable: result.read(Bool),
+        generated: result.read(Bool),
         has_default: result.read(Bool),
         data_type: Focus::Generator::Metadata::Column::DataType.new(
           dimensions: result.read(Int32),
           kind: result.read(String),
           name: result.read(String),
-          is_unsigned: result.read(Bool)
+          unsigned: result.read(Bool)
         ),
       )
     end
