@@ -9,6 +9,8 @@ crystal: 1.22.0
 license: MIT
 
 targets:
+  ameba:
+    main: lib/ameba/bin/ameba.cr
   focus:
     main: src/cli.cr
 
