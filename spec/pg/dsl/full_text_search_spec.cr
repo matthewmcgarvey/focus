@@ -1,5 +1,5 @@
-require "../spec_helper"
-require "../../src/focus/pg"
+require "../../spec_helper"
+require "../../../src/focus/pg"
 
 describe "Focus::PG full-text search" do
   it "builds a tsvector document and plainto_tsquery match" do

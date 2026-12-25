@@ -1,5 +1,5 @@
-require "../spec_helper"
-require "../../src/focus/pg"
+require "../../spec_helper"
+require "../../../src/focus/pg"
 
 describe "Focus::PG array functions" do
   it "builds array_remove and cardinality expressions" do

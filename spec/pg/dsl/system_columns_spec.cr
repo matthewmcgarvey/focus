@@ -1,5 +1,5 @@
-require "../spec_helper"
-require "../../src/focus/pg"
+require "../../spec_helper"
+require "../../../src/focus/pg"
 
 describe "Focus::PG system columns" do
   it "selects system columns without adding them to the table schema" do
