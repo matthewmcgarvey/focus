@@ -3,10 +3,13 @@ require "../../../src/focus/pg"
 require "../../../src/focus/generator/common/metadata/*"
 require "../../../src/focus/generator/common/column_type_mapping"
 require "../../../src/focus/generator/common/templates/table_template"
+require "../../../src/focus/generator/common/query_set"
+require "../../../src/focus/generator/common/template"
+require "../../../src/focus/generator/common/compatibility"
 
-describe Focus::Templates::TableTemplate do
+describe Focus::Generator::Templates::TableTemplate do
   it "uses custom type mappings for scalar and array columns" do
-    table = Focus::Metadata::Table.new("places")
+    table = Focus::Generator::Metadata::Table.new("places")
     table.columns = [
       metadata_column("location", "geometry"),
       metadata_column("locations", "geometry", dimensions: 1),
@@ -16,7 +19,7 @@ describe Focus::Templates::TableTemplate do
       column_type: "Focus::PG::PostGIS::GeometryColumn",
       array_element_type: "Focus::PG::PostGIS::GeometryExpression"
     )
-    template = Focus::Templates::TableTemplate.new(
+    template = Focus::Generator::Templates::TableTemplate.new(
       "Gen::Test",
       "Tables",
       "public",
@@ -34,9 +37,9 @@ describe Focus::Templates::TableTemplate do
   end
 
   it "keeps built-in mappings fully qualified" do
-    table = Focus::Metadata::Table.new("places")
+    table = Focus::Generator::Metadata::Table.new("places")
     table.columns = [metadata_column("name", "text")]
-    template = Focus::Templates::TableTemplate.new(
+    template = Focus::Generator::Templates::TableTemplate.new(
       "Gen::Test",
       "Tables",
       "public",
@@ -48,9 +51,17 @@ describe Focus::Templates::TableTemplate do
 
     io.to_s.should contain("getter name : Focus::StringColumn")
   end
+
+  it "retains compatibility aliases for generator types" do
+    table = Focus::Metadata::Table.new("legacy_places")
+    table.should be_a(Focus::Generator::Metadata::Table)
+    Focus::QuerySet::TableType::BaseTable.should eq(Focus::Generator::QuerySet::TableType::BaseTable)
+    Focus::Templates::TableTemplate.should eq(Focus::Generator::Templates::TableTemplate)
+    Focus::Template.should eq(Focus::Generator::Template)
+  end
 end
 
-private def metadata_column(name : String, type_name : String, dimensions : Int32 = 0) : Focus::Metadata::Column
-  data_type = Focus::Metadata::Column::DataType.new(type_name, "base", false, dimensions)
-  Focus::Metadata::Column.new(name, false, false, false, false, data_type)
+private def metadata_column(name : String, type_name : String, dimensions : Int32 = 0) : Focus::Generator::Metadata::Column
+  data_type = Focus::Generator::Metadata::Column::DataType.new(type_name, "base", false, dimensions)
+  Focus::Generator::Metadata::Column.new(name, false, false, false, false, data_type)
 end

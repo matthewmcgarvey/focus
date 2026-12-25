@@ -1,18 +1,18 @@
-class Focus::PG::QuerySet < Focus::QuerySet
+class Focus::PG::QuerySet < Focus::Generator::QuerySet
   getter db : Focus::DBConn
 
   def initialize(@db)
   end
 
-  def get_schema(schema : String) : Metadata::Schema
-    tables_metadata = get_tables_metadata(schema, TableType::BaseTable)
-    views_metadata = get_tables_metadata(schema, TableType::ViewTable)
+  def get_schema(schema : String) : Focus::Generator::Metadata::Schema
+    tables_metadata = get_tables_metadata(schema, Focus::Generator::QuerySet::TableType::BaseTable)
+    views_metadata = get_tables_metadata(schema, Focus::Generator::QuerySet::TableType::ViewTable)
     enums_metadata = get_enums_metadata(schema)
-    Metadata::Schema.new(schema, tables_metadata, views_metadata, enums_metadata)
+    Focus::Generator::Metadata::Schema.new(schema, tables_metadata, views_metadata, enums_metadata)
   end
 
   # table_type can be "table" or "view"
-  def get_tables_metadata(schema_name : String, table_type : TableType) : Array(Metadata::Table)
+  def get_tables_metadata(schema_name : String, table_type : Focus::Generator::QuerySet::TableType) : Array(Focus::Generator::Metadata::Table)
     query = <<-SQL
       SELECT table_name, obj_description((quote_ident(table_schema)||'.'||quote_ident(table_name))::regclass) AS table_comment
       FROM information_schema.tables
@@ -21,7 +21,7 @@ class Focus::PG::QuerySet < Focus::QuerySet
     SQL
 
     table_names_and_comments = db.query_all(query, args: [schema_name, table_type.to_sql], as: {String, String?})
-    tables = table_names_and_comments.map { |(table_name, comment)| Metadata::Table.new(table_name, comment).as(Metadata::Table) }
+    tables = table_names_and_comments.map { |(table_name, comment)| Focus::Generator::Metadata::Table.new(table_name, comment).as(Focus::Generator::Metadata::Table) }
     tables.concat(get_materialized_views(schema_name)) if table_type.view_table?
 
     tables.each do |table|
@@ -31,7 +31,7 @@ class Focus::PG::QuerySet < Focus::QuerySet
     tables
   end
 
-  def get_materialized_views(schema_name : String) : Array(Metadata::Table)
+  def get_materialized_views(schema_name : String) : Array(Focus::Generator::Metadata::Table)
     query = <<-SQL
       SELECT matviewname AS "table.name"
       FROM pg_matviews
@@ -39,10 +39,10 @@ class Focus::PG::QuerySet < Focus::QuerySet
     SQL
 
     table_names = db.query_all(query, args: [schema_name], as: String)
-    table_names.map { |table_name| Metadata::Table.new(table_name) }
+    table_names.map { |table_name| Focus::Generator::Metadata::Table.new(table_name) }
   end
 
-  def get_table_columns_metadata(db : Focus::DBConn, schema_name : String, table_name : String) : Array(Metadata::Column)
+  def get_table_columns_metadata(db : Focus::DBConn, schema_name : String, table_name : String) : Array(Focus::Generator::Metadata::Column)
     query = <<-SQL
       select
           attr.attname as "column.Name",
@@ -83,14 +83,14 @@ class Focus::PG::QuerySet < Focus::QuerySet
           attr.attnum;
     SQL
     db.query_all(query, args: [schema_name, table_name]) do |result|
-      Metadata::Column.new(
+      Focus::Generator::Metadata::Column.new(
         name: result.read(String),
         comment: result.read(String?),
         is_primary_key: result.read(Bool),
         is_nullable: result.read(Bool),
         is_generated: result.read(Bool),
         has_default: result.read(Bool),
-        data_type: Metadata::Column::DataType.new(
+        data_type: Focus::Generator::Metadata::Column::DataType.new(
           dimensions: result.read(Int32),
           kind: result.read(String),
           name: result.read(String),
@@ -100,7 +100,7 @@ class Focus::PG::QuerySet < Focus::QuerySet
     end
   end
 
-  def get_enums_metadata(schema_name : String) : Array(Metadata::Enum)
+  def get_enums_metadata(schema_name : String) : Array(Focus::Generator::Metadata::Enum)
     query = <<-SQL
       SELECT t.typname, STRING_AGG(e.enumlabel, ', ')
       FROM pg_catalog.pg_type t
@@ -112,7 +112,7 @@ class Focus::PG::QuerySet < Focus::QuerySet
     SQL
     results = db.query_all(query, args: [schema_name], as: {String, String})
     results.map do |result|
-      Metadata::Enum.new(
+      Focus::Generator::Metadata::Enum.new(
         name: result[0],
         values: result[1].split(", ")
       )

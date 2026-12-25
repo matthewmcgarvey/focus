@@ -41,7 +41,7 @@ module Focus::CLI
 
     private def generate_pg(db_url : String, output_dir : String, schema : String)
       dialect = Focus::PG::Dialect.new
-      template = Focus::Template.dialect(dialect, column_type_mappings)
+      template = Focus::Generator::Template.dialect(dialect, column_type_mappings)
       generator = Focus::PG::Generator.from_url(
         url: db_url,
         dest_dir: output_dir,
@@ -53,7 +53,7 @@ module Focus::CLI
 
     private def generate_sqlite(db_url : String, output_dir : String)
       dialect = Focus::SQLite::Dialect.new
-      template = Focus::Template.dialect(dialect, column_type_mappings)
+      template = Focus::Generator::Template.dialect(dialect, column_type_mappings)
       generator = Focus::SQLite::Generator.from_url(
         url: db_url,
         dest_dir: output_dir,

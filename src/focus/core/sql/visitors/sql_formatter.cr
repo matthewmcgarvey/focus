@@ -27,14 +27,14 @@ class Focus::SqlFormatter < Focus::SqlVisitor
   private getter sql_string_builder = String::Builder.new
   getter parameters = [] of DB::Any
 
-  include Focus::SqlFormatterStatements
-  include Focus::SqlFormatterClauses
-  include Focus::SqlFormatterExpressions
-  include Focus::SqlFormatterLiterals
-  include Focus::SqlFormatterColumns
-  include Focus::SqlFormatterTables
-  include Focus::SqlFormatterWindows
-  include Focus::SqlFormatterTokens
+  include Focus::SqlFormatting::Statements
+  include Focus::SqlFormatting::Clauses
+  include Focus::SqlFormatting::Expressions
+  include Focus::SqlFormatting::Literals
+  include Focus::SqlFormatting::Columns
+  include Focus::SqlFormatting::Tables
+  include Focus::SqlFormatting::Windows
+  include Focus::SqlFormatting::Tokens
 
   # Returns the rendered SQL string.
   def to_sql : String

@@ -14,7 +14,7 @@ module Focus::Generator
     end
 
     # Returns whether this mapping matches the database type.
-    def matches?(data_type : Focus::Metadata::Column::DataType) : Bool
+    def matches?(data_type : Focus::Generator::Metadata::Column::DataType) : Bool
       sql_type.upcase == data_type.name.upcase
     end
   end

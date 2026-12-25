@@ -1,8 +1,5 @@
 require "cling"
-require "./focus"
-require "./focus/pg"
-require "./focus/sqlite"
-require "./focus/generator/**"
+require "./focus/generator"
 require "./focus/cli/*"
 
 main = Focus::CLI::MainCommand.new

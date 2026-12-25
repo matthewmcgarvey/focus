@@ -1,7 +1,7 @@
 # Reads PostgreSQL schema metadata and generates Crystal table definitions.
 class Focus::PG::Generator
   # Opens the database at `url` and prepares generation for `schema`.
-  def self.from_url(url : String, dest_dir : String, template : Focus::Template, schema : String) : self
+  def self.from_url(url : String, dest_dir : String, template : Focus::Generator::Template, schema : String) : self
     uri = URI.parse(url)
     db_name = uri.path.split('/').last
 
@@ -17,10 +17,10 @@ class Focus::PG::Generator
   private getter db : Focus::DBConn
   private getter dest_dir : String
   private getter db_name : String
-  private getter template : Focus::Template
+  private getter template : Focus::Generator::Template
   private getter schema : String
 
-  def initialize(@db : Focus::DBConn, @dest_dir : String, @db_name : String, @template : Focus::Template, @schema : String)
+  def initialize(@db : Focus::DBConn, @dest_dir : String, @db_name : String, @template : Focus::Generator::Template, @schema : String)
   end
 
   # Generates source files from the configured PostgreSQL schema.
