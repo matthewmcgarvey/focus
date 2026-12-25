@@ -1,4 +1,4 @@
-require "../../generator/column_type_mapping"
+require "../../generator/common/column_type_mapping"
 require "postgis"
 
 # PostGIS expressions, column types, and DSL helpers for PostgreSQL.

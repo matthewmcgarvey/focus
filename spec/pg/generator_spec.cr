@@ -1,6 +1,6 @@
 require "../pg_spec_helper"
-require "../../src/focus/generator/metadata/*"
-require "../../src/focus/generator/query_set"
+require "../../src/focus/generator/common/metadata/*"
+require "../../src/focus/generator/common/query_set"
 require "../../src/focus/generator/pg/query_set"
 
 describe Focus::PG::QuerySet do

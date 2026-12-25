@@ -1,8 +1,8 @@
 require "../../spec_helper"
 require "../../../src/focus/pg"
-require "../../../src/focus/generator/metadata/*"
-require "../../../src/focus/generator/column_type_mapping"
-require "../../../src/focus/generator/templates/table_template"
+require "../../../src/focus/generator/common/metadata/*"
+require "../../../src/focus/generator/common/column_type_mapping"
+require "../../../src/focus/generator/common/templates/table_template"
 
 describe Focus::Templates::TableTemplate do
   it "uses custom type mappings for scalar and array columns" do
