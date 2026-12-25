@@ -6,7 +6,7 @@ Focus is a Crystal SQL query builder for multiple databases, inspired by Kotlin'
 Key design principle: **separate data models from database tables** - tables build queries,
 results bind to any `DB::Serializable` struct/class.
 
-**Language:** Crystal 1.18.0
+**Language:** Crystal 1.22.0
 **Project Type:** Library (shard) for SQL query building
 
 ## Build & Development Commands
@@ -58,237 +58,57 @@ make gen-all       # Generate both
 
 ## Project Structure
 
-```
+```text
 src/
-├── focus.cr              # Main library entry point
-├── cli.cr                # CLI entry point (uses cling framework)
-├── sqlite.cr             # SQLite module entry point (Focus::SQLite)
-├── pg.cr                 # PostgreSQL module entry point (Focus::PG)
-├── cli/                  # CLI commands
-│   ├── main_command.cr   # MainCommand class
-│   └── run_command.cr    # RunCommand class for code generation
-├── focus/                # Core library
-│   ├── clause.cr
-│   ├── column.cr         # Column module
-│   ├── common_table_expression.cr  # CTE support
-│   ├── dialect.cr        # Dialect abstract class
-│   ├── expression.cr     # Expression abstract base class
-│   ├── join_table.cr
-│   ├── parameter.cr
-│   ├── queryable.cr      # Queryable module (query methods)
-│   ├── readable_table.cr # ReadableTable module (join methods)
-│   ├── select_table.cr
-│   ├── serializable_table.cr
-│   ├── sql_builder.cr
-│   ├── sql_visitor.cr    # SqlVisitor abstract class
-│   ├── statement.cr      # Statement abstract class
-│   ├── table.cr          # Table abstract base class
-│   ├── token.cr
-│   ├── updateable_table.cr
-│   ├── clauses/          # SQL clause types
-│   │   ├── delete_clause.cr
-│   │   ├── for_clause.cr
-│   │   ├── from_clause.cr
-│   │   ├── group_by_clause.cr
-│   │   ├── having_clause.cr
-│   │   ├── insert_clause.cr
-│   │   ├── limit_clause.cr
-│   │   ├── offset_clause.cr
-│   │   ├── order_by_clause.cr
-│   │   ├── order_by_list_clause.cr
-│   │   ├── query_clause.cr
-│   │   ├── returning_clause.cr
-│   │   ├── select_clause.cr
-│   │   ├── set_clause.cr
-│   │   ├── update_clause.cr
-│   │   ├── values_clause.cr
-│   │   └── where_clause.cr
-│   ├── columns/          # Column types
-│   │   ├── array_column.cr
-│   │   ├── bool_column.cr
-│   │   ├── date_column.cr
-│   │   ├── float_column.cr
-│   │   ├── int_column.cr
-│   │   ├── interval_column.cr
-│   │   ├── jsonb_column.cr
-│   │   ├── string_column.cr
-│   │   ├── time_column.cr
-│   │   ├── timestamp_column.cr
-│   │   └── timestamp_tz_column.cr
-│   ├── dsl/              # DSL helpers
-│   │   ├── aggregation.cr        # count, sum, avg, min, max
-│   │   ├── columns.cr            # int32_column, string_column, etc.
-│   │   ├── conditional_functions.cr
-│   │   ├── math_functions.cr
-│   │   ├── string_functions.cr
-│   │   ├── types.cr              # int32, string, bool, etc. literal helpers
-│   │   └── where_helpers.cr
-│   ├── expressions/      # SQL expression types
-│   │   ├── aggregate_expression.cr
-│   │   ├── aliased_expression.cr
-│   │   ├── array_expression.cr
-│   │   ├── array_literal.cr
-│   │   ├── between_operator_expression.cr
-│   │   ├── binary_expression.cr
-│   │   ├── bool_expression.cr
-│   │   ├── bool_literal.cr
-│   │   ├── cast_expression.cr
-│   │   ├── column_reference_expression.cr
-│   │   ├── complex_expression.cr
-│   │   ├── date_expression.cr
-│   │   ├── date_literal.cr
-│   │   ├── float_expression.cr
-│   │   ├── float_literal.cr
-│   │   ├── function_expression.cr
-│   │   ├── int_expression.cr
-│   │   ├── int_literal.cr
-│   │   ├── interval_expression.cr
-│   │   ├── interval_literal.cr
-│   │   ├── jsonb_expression.cr
-│   │   ├── jsonb_literal.cr
-│   │   ├── literal_expression.cr
-│   │   ├── null_literal.cr
-│   │   ├── numeric_expression.cr
-│   │   ├── postfix_operator_expression.cr
-│   │   ├── prefix_operator_expression.cr
-│   │   ├── string_expression.cr
-│   │   ├── string_literal.cr
-│   │   ├── time_expression.cr
-│   │   ├── time_literal.cr
-│   │   ├── timestamp_expression.cr
-│   │   ├── timestamp_literal.cr
-│   │   ├── timestamp_tz_expression.cr
-│   │   ├── timestamp_tz_literal.cr
-│   │   ├── value_expression.cr
-│   │   └── wildcard_expression.cr
-│   ├── statements/       # Base statement types (5 types)
-│   │   ├── delete_statement.cr
-│   │   ├── insert_statement.cr
-│   │   ├── select_statement.cr
-│   │   ├── update_statement.cr
-│   │   └── with_statement.cr
-│   ├── tokens/
-│   │   └── column_token.cr
-│   └── visitors/
-│       └── sql_formatter.cr  # Main SQL visitor implementation
-├── generator/            # Table code generator
-│   ├── query_set.cr      # Base query set
-│   ├── template.cr       # Template processor
-│   ├── metadata/         # Schema metadata types
-│   │   ├── column.cr
-│   │   ├── schema.cr
-│   │   └── table.cr
-│   ├── pg/               # PostgreSQL schema introspection
-│   │   ├── generator.cr
-│   │   └── query_set.cr
-│   ├── sqlite/           # SQLite schema introspection
-│   │   ├── generator.cr
-│   │   └── query_set.cr
-│   └── templates/        # Code generation templates
-│       ├── table_template.cr
-│       └── table_template.ecr
-├── sqlite/               # SQLite-specific code
-│   ├── dialect.cr
-│   ├── formatter.cr
-│   ├── readable_table.cr
-│   ├── statement.cr
-│   ├── table.cr          # SQLite::Table class
-│   └── statements/       # SQLite statement builders
-│       ├── delete_statement.cr
-│       ├── insert_statement.cr
-│       ├── select_statement.cr
-│       ├── update_statement.cr
-│       └── with_statement.cr
-├── pg/                   # PostgreSQL-specific code
-│   ├── dialect.cr
-│   ├── formatter.cr
-│   ├── i_like.cr         # iLIKE expression support
-│   ├── insert_returning_expression.cr
-│   ├── readable_table.cr
-│   ├── statement.cr
-│   ├── table.cr          # PG::Table class
-│   ├── dsl/              # PostgreSQL-specific DSL helpers
-│   │   ├── advisory_lock_functions.cr
-│   │   ├── aggregation.cr
-│   │   ├── array_types.cr
-│   │   ├── columns.cr
-│   │   ├── time_functions.cr
-│   │   ├── types.cr
-│   │   └── uuid_functions.cr
-│   ├── expressions/      # PostgreSQL-specific expressions
-│   │   └── cast_expression.cr
-│   └── statements/       # PostgreSQL statement builders
-│       ├── delete_statement.cr
-│       ├── insert_statement.cr
-│       ├── select_statement.cr
-│       ├── update_statement.cr
-│       └── with_statement.cr
-
-examples/
-├── pg.cr                 # PostgreSQL example usage
-└── sqlite.cr             # SQLite example usage
+├── focus.cr                  # Public core-library entry point
+├── cli.cr                    # CLI entry point; intentionally loads both dialects
+├── cli/                      # CLI commands
+└── focus/
+    ├── core.cr               # Loads the dialect-agnostic core implementation
+    ├── core/                 # Core expressions, clauses, statements, DSL, visitors
+    ├── generator/            # Schema introspection and code generation
+    ├── pg.cr                 # PostgreSQL entry point (Focus::PG)
+    ├── pg/                   # PostgreSQL implementation and PostGIS extension
+    ├── sqlite.cr             # SQLite entry point (Focus::SQLite)
+    └── sqlite/               # SQLite implementation
 
 spec/
-├── spec_helper.cr        # Base spec helper
-├── pg_spec_helper.cr     # PostgreSQL spec helper with database connection
-├── sqlite_spec_helper.cr # SQLite spec helper with database connection
-├── focus/                # Unit tests for focus module
-│   ├── column_spec.cr
-│   ├── columns/
-│   │   ├── jsonb_column_spec.cr
-│   │   └── string_column_spec.cr
-│   └── dsl/
-│       ├── conditional_functions_spec.cr
-│       ├── math_functions_spec.cr
-│       └── string_functions_spec.cr
-├── pg/                   # PostgreSQL integration specs
-│   ├── gen/              # Generated PostgreSQL definitions (do not edit)
-│   │   └── test/
-│   │       ├── public/
-│   │       │   ├── tables/
-│   │       │   ├── views/
-│   │       │   └── enums/
-│   │       └── inventory/
-│   │           └── tables/
-│   ├── array_spec.cr
-│   ├── cte_spec.cr       # Common Table Expression tests
-│   ├── delete_spec.cr
-│   ├── insert_spec.cr
-│   ├── select_spec.cr
-│   └── update_spec.cr
-├── sqlite/               # SQLite integration specs
-│   ├── gen/              # Generated SQLite definitions (do not edit)
-│   │   └── test/
-│   │       ├── tables/
-│   │       └── views/
-│   ├── cte_spec.cr       # Common Table Expression tests
-│   ├── delete_spec.cr
-│   ├── insert_spec.cr
-│   ├── select_spec.cr
-│   └── update_spec.cr
-└── support/              # SQL scripts
-    ├── drop-pg-data.sql
-    ├── drop-sqlite-data.sql
-    ├── init-pg-data.sql
-    └── init-sqlite-data.sql
+├── spec_helper.cr            # Core spec helper
+├── focus/                    # Core unit specs, including mixed-dialect SQL specs
+├── generator/                # Generator unit specs
+├── pg/                       # PostgreSQL specs (database-backed specs need PG)
+├── sqlite/                   # SQLite specs
+├── pg_spec_helper.cr
+├── sqlite_spec_helper.cr
+└── support/                  # Test DB setup and CLI/PostGIS support
 ```
+
+### Require boundaries
+
+- `src/focus.cr` is the public core entry point and loads `src/focus/core.cr`.
+- Core implementation files live under `src/focus/core/`. Core must not require
+  PG or SQLite implementation files or their drivers.
+- `src/focus/pg.cr` and `src/focus/sqlite.cr` each require the public core entry
+  point, then load only their own dialect implementation and driver.
+- Keep dialect-specific files out of core wildcard requires. The CLI intentionally
+  loads both dialect entry points because it supports both database generators.
 
 ## Key Classes and Modules
 
 | Class/Module | Location | Description |
 |--------------|----------|-------------|
-| `Focus` | `src/focus.cr` | Main module, defines VERSION and DBConn alias |
-| `Focus::Table` | `src/focus/table.cr` | Abstract base class for tables |
+| `Focus` | `src/focus.cr` | Public core entry point; defines VERSION and DBConn alias |
+| `Focus::Table` | `src/focus/core/table.cr` | Abstract base class for tables |
 | `Focus::SQLite::Table` | `src/focus/sqlite/table.cr` | SQLite table class |
 | `Focus::PG::Table` | `src/focus/pg/table.cr` | PostgreSQL table class |
-| `Focus::Expression` | `src/focus/expression.cr` | Abstract base for all expressions |
-| `Focus::Column` | `src/focus/column.cr` | Module included by column types |
-| `Focus::Statement` | `src/focus/statement.cr` | Abstract base for statements |
-| `Focus::Queryable` | `src/focus/queryable.cr` | Module with query methods |
-| `Focus::ReadableTable` | `src/focus/readable_table.cr` | Module with join methods |
-| `Focus::SqlFormatter` | `src/focus/visitors/sql_formatter.cr` | Main SQL visitor |
-| `Focus::SQLite` | `src/focus/sqlite.cr` | SQLite module with DSL methods |
-| `Focus::PG` | `src/focus/pg.cr` | PostgreSQL module with DSL methods |
+| `Focus::Expression` | `src/focus/core/expression.cr` | Abstract base for expressions |
+| `Focus::Column` | `src/focus/core/column.cr` | Module included by column types |
+| `Focus::Statement` | `src/focus/core/statement.cr` | Abstract base for statements |
+| `Focus::Queryable` | `src/focus/core/queryable.cr` | Module with query methods |
+| `Focus::ReadableTable` | `src/focus/core/readable_table.cr` | Shared relation and query methods |
+| `Focus::SqlFormatter` | `src/focus/core/visitors/sql_formatter.cr` | Core SQL formatter visitor |
+| `Focus::SQLite` | `src/focus/sqlite.cr` | SQLite entry point and DSL |
+| `Focus::PG` | `src/focus/pg.cr` | PostgreSQL entry point and DSL |
 
 ## Code Style Guidelines
 
@@ -310,14 +130,16 @@ spec/
 ### Imports/Requires
 - Standard library first, then dependencies, then local files
 - Use relative paths for local requires: `require "../test_base"`
-- Wildcard requires for directories: `require "./focus/*"`
-- Order within focus.cr shows proper require ordering for dependencies
+- Keep wildcard requires scoped to the subsystem they load; do not use broad globs
+  that make core load a dialect or driver.
+- `src/focus.cr` delegates core loading to `src/focus/core.cr`; dialect entry
+  points load core before their own implementation.
 
 ### Types & Type Annotations
 - Use Crystal's type inference where possible
 - Explicit return types on public methods
 - Nilable types with `?` suffix: `String?`
-- Use `getter` macro for read-only properties
+- Use `getter` for read-only properties
 - Use `property` for read-write properties
 
 ### Classes & Inheritance
@@ -328,7 +150,7 @@ spec/
 
 ### Error Handling
 - Use Crystal's `raise` for runtime errors
-- Macro `{% raise %}` for compile-time errors on type mismatches
+- Use compile-time checks only where needed for type constraints
 - Return `nil` for "not found" cases (e.g., `query_one?`)
 
 ### Testing Conventions
@@ -392,24 +214,27 @@ Users.with(
 ## Dependencies
 
 **Runtime:**
-- `db` (crystal-lang/crystal-db) ~> 0.13.0 - Database abstraction
+- `db` (crystal-lang/crystal-db) ~> 0.15.0 - Database abstraction
 - `cling` (devnote-dev/cling) - CLI framework
 
 **Development:**
 - `sqlite3` (crystal-lang/crystal-sqlite3) - SQLite driver
-- `pg` (will/crystal-pg) 0.29.0 - PostgreSQL driver
+- `pg` (will/crystal-pg) - PostgreSQL driver
+- `postgis` (jgaskins/postgis) - PostGIS extension support
 - `ameba` (crystal-ameba/ameba) - Static code analyzer (linter)
 
 ## Important Notes
 
 ### Generated Files - Do Not Edit
-Files in `spec/pg/gen/` and `spec/sqlite/gen/` are **auto-generated** from the database schema. Never edit these files manually - they will be overwritten when regenerating tables with `make gen-pg` or `make gen-sqlite`.
+Files under `spec/fixtures/pg/gen/` and `spec/fixtures/sqlite/gen/` are
+**auto-generated** from database schemas. Do not edit them manually; `make gen-pg`
+or `make gen-sqlite` overwrites them.
 
 If you need a table with custom columns for testing, define the table class directly in your spec file instead.
 
 ## Design Principles
 
-1. **Minimal macros** - Only `column` macro exists; avoid magic
+1. **Explicit APIs** - No macros are allowed; prefer direct, typed methods over DSL magic
 2. **Separate models from tables** - Tables build queries, not represent data
 3. **Multi-database support** - SQLite, PostgreSQL
 4. **Type safety** - Leverage Crystal's type system
