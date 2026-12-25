@@ -156,7 +156,15 @@ database.close
 
 ## Generated table definitions
 
-For an existing schema, the Focus CLI can generate typed table definitions. When building Focus from a checkout, install its dependencies and build the CLI:
+For an existing schema, the Focus CLI can generate typed table definitions.
+
+```yaml
+# shard.yml
+
+targets:
+  focus:
+    main: lib/focus/src/cli.cr
+```
 
 ```sh
 shards install
