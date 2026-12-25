@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Crystal ${{ matrix.crystal }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crystal:
+          - "1.22.3"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: ${{ matrix.crystal }}
+
+      - name: Install SQLite tools and headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libsqlite3-dev sqlite3
+
+      - name: Install shard dependencies
+        run: shards install
+
+      - name: Start PostgreSQL/PostGIS and load fixtures
+        run: docker compose up --detach --wait
+
+      - name: Wait for PostgreSQL fixtures
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose exec --no-TTY postgres \
+              psql --username=postgres --dbname=test --tuples-only --no-align \
+              --command="SELECT to_regclass('public.departments')" | grep -qx departments; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs postgres
+          exit 1
+
+      - name: Set up SQLite fixtures
+        run: make setup-sqlite
+
+      - name: Verify generated models are current
+        run: |
+          make gen-all
+          if ! git diff --exit-code -- spec/fixtures; then
+            echo "Generated model fixtures are stale; run 'make gen-all' and commit the results."
+            exit 1
+          fi
+          untracked="$(git ls-files --others --exclude-standard -- spec/fixtures)"
+          if [ -n "$untracked" ]; then
+            echo "Generated model fixtures are missing from version control:"
+            echo "$untracked"
+            exit 1
+          fi
+
+      - name: Run specs
+        run: make test
+
+      - name: Run Ameba
+        run: ./bin/ameba
+
+      - name: Build CLI
+        run: shards build
+
+      - name: Stop database containers
+        if: always()
+        run: docker compose down --volumes
