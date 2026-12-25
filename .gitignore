@@ -1,7 +1,6 @@
 /docs/
 /lib/
 bin/*
-!bin/test
 /.shards/
 *.dwarf
 
