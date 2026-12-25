@@ -6,6 +6,7 @@ require "./sqlite/sql/dialect"
 require "./sqlite/sql/formatter"
 require "./sqlite/statements/statement"
 require "./sqlite/tables/table"
+require "./sqlite/expressions/json_value_expression"
 require "./sqlite/statements/delete_statement"
 require "./sqlite/statements/explain_statement"
 require "./sqlite/statements/insert_statement"
@@ -14,6 +15,7 @@ require "./sqlite/statements/set_statement"
 require "./sqlite/statements/update_statement"
 require "./sqlite/statements/with_statement"
 require "./sqlite/dsl/full_text_search"
+require "./sqlite/dsl/json_functions"
 require "./sqlite/dsl/table_functions"
 require "./sqlite/dsl/time_functions"
 require "./sqlite/dsl/types"
@@ -36,6 +38,7 @@ module Focus::SQLite
   extend Focus::SQLite::Dsl::Types
   extend Focus::SQLite::Dsl::TimeFunctions
   extend Focus::SQLite::Dsl::FullTextSearch
+  extend Focus::SQLite::Dsl::JsonFunctions
 
   # Builds a SQLite SELECT projecting the given expressions.
   def self.select(expressions : Array(Focus::Expression)) : Focus::SQLite::SelectStatement
