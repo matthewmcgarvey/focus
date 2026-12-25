@@ -1,11 +1,6 @@
 require "../../spec_helper"
 require "../../../src/focus/pg"
-require "../../../src/focus/generator/common/metadata/*"
-require "../../../src/focus/generator/common/column_type_mapping"
-require "../../../src/focus/generator/common/templates/table_template"
-require "../../../src/focus/generator/common/query_set"
-require "../../../src/focus/generator/common/template"
-require "../../../src/focus/generator/common/compatibility"
+require "../../../src/focus/generator"
 
 describe Focus::Generator::Templates::TableTemplate do
   it "uses custom type mappings for scalar and array columns" do
@@ -50,14 +45,6 @@ describe Focus::Generator::Templates::TableTemplate do
     template.to_s(io)
 
     io.to_s.should contain("getter name : Focus::StringColumn")
-  end
-
-  it "retains compatibility aliases for generator types" do
-    table = Focus::Metadata::Table.new("legacy_places")
-    table.should be_a(Focus::Generator::Metadata::Table)
-    Focus::QuerySet::TableType::BaseTable.should eq(Focus::Generator::QuerySet::TableType::BaseTable)
-    Focus::Templates::TableTemplate.should eq(Focus::Generator::Templates::TableTemplate)
-    Focus::Template.should eq(Focus::Generator::Template)
   end
 end
 

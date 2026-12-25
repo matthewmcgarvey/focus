@@ -1,7 +1,5 @@
 require "../sqlite_spec_helper"
-require "../../src/focus/generator/common/metadata/*"
-require "../../src/focus/generator/common/query_set"
-require "../../src/focus/generator/sqlite/query_set"
+require "../../src/focus/generator"
 
 describe Focus::SQLite::QuerySet do
   it "identifies virtual and stored generated columns" do
@@ -17,7 +15,7 @@ describe Focus::SQLite::QuerySet do
       columns = Focus::SQLite::QuerySet.new(connection)
         .get_table_columns_metadata(connection, "focus_generated_columns_spec")
 
-      columns.map { |column| {column.name, column.is_generated?} }.should eq([
+      columns.map { |column| {column.name, column.generated?} }.should eq([
         {"source", false},
         {"virtual_value", true},
         {"stored_value", true},
