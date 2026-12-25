@@ -47,4 +47,44 @@ describe "SQLite Insert" do
       end
     end
   end
+
+  context "with conflict algorithms" do
+    it "renders INSERT OR REPLACE and replaces a conflicting row" do
+      in_transaction do |conn|
+        statement = Departments.insert(Departments.id, Departments.name, Departments.location)
+          .values(1, "engineering", "Shenzhen")
+          .or_replace
+
+        statement.to_sql.should eq(formatted(<<-SQL))
+          INSERT OR REPLACE INTO departments (id, name, location)
+          VALUES (?, ?, ?)
+        SQL
+        statement.exec(conn)
+
+        Departments.select(Departments.name, Departments.location)
+          .where(Departments.id.eq(Focus::SQLite.int32(1)))
+          .query_one(conn, as: {String, String})
+          .should eq({"engineering", "Shenzhen"})
+      end
+    end
+
+    it "renders INSERT OR IGNORE and preserves a conflicting row" do
+      in_transaction do |conn|
+        statement = Departments.insert(Departments.id, Departments.name, Departments.location)
+          .values(1, "engineering", "Shenzhen")
+          .or_ignore
+
+        statement.to_sql.should eq(formatted(<<-SQL))
+          INSERT OR IGNORE INTO departments (id, name, location)
+          VALUES (?, ?, ?)
+        SQL
+        statement.exec(conn)
+
+        Departments.select(Departments.name, Departments.location)
+          .where(Departments.id.eq(Focus::SQLite.int32(1)))
+          .query_one(conn, as: {String, String})
+          .should eq({"tech", "Guangzhou"})
+      end
+    end
+  end
 end

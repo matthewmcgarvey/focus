@@ -1,5 +1,18 @@
 # SQL formatter for SQLite syntax and parameter placeholders.
 class Focus::SQLite::Formatter < Focus::SqlFormatter
+  def visit_clause(clause : Focus::InsertClause) : Nil
+    write "INSERT "
+    if algorithm = clause.conflict_algorithm
+      case algorithm
+      when .ignore?  then write "OR IGNORE "
+      when .replace? then write "OR REPLACE "
+      end
+    end
+    write "INTO "
+    clause.table.accept(self)
+    wrap_in_parens { visit_list(clause.columns) }
+  end
+
   def visit_expression(expression : Focus::FunctionExpression) : Nil
     case expression.name
     when "GREATEST", "LEAST"
