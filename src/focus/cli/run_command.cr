@@ -4,12 +4,21 @@ module Focus::CLI
     # Custom mappings are checked before the generator's built-in type mappings.
     property column_type_mappings = [] of Focus::Generator::ColumnTypeMapping
 
+    def initialize(
+      @supported_source : String? = nil,
+      &@generate : (String, String, String, String, Array(Focus::Generator::ColumnTypeMapping)) -> Nil
+    )
+      super()
+    end
+
     def setup : Nil
       @name = "run"
       @description = "Generates Focus classes from your database"
 
       add_option 'h', "help", description: "sends help information"
-      add_option 's', "source", description: "postgres, sqlite", type: :single, required: true
+      unless @supported_source
+        add_option 's', "source", description: "postgres, sqlite", type: :single, required: true
+      end
       add_option 'd', "db", description: "database url", type: :single, required: true
       add_option 'o', "output", description: "output dir", type: :single, default: "./gen"
       add_option "schema", description: "database schema", type: :single, default: "public"
@@ -23,43 +32,12 @@ module Focus::CLI
     end
 
     def run(arguments : Cling::Arguments, options : Cling::Options) : Nil
-      source = options.get("source").as_s
+      source = @supported_source || options.get("source").as_s
       db_url = options.get("db").as_s
       output_dir = options.get("output").as_s
       schema = options.get("schema").as_s
 
-      case source
-      when "postgres"
-        generate_pg(db_url: db_url, output_dir: output_dir, schema: schema)
-      when "sqlite"
-        generate_sqlite(db_url: db_url, output_dir: output_dir)
-      else
-        stderr.puts "Invalid source '#{source}'"
-        exit_program
-      end
-    end
-
-    private def generate_pg(db_url : String, output_dir : String, schema : String)
-      dialect = Focus::PG::Dialect.new
-      template = Focus::Generator::Template.dialect(dialect, column_type_mappings)
-      generator = Focus::PG::Generator.from_url(
-        url: db_url,
-        dest_dir: output_dir,
-        template: template,
-        schema: schema
-      )
-      generator.generate
-    end
-
-    private def generate_sqlite(db_url : String, output_dir : String)
-      dialect = Focus::SQLite::Dialect.new
-      template = Focus::Generator::Template.dialect(dialect, column_type_mappings)
-      generator = Focus::SQLite::Generator.from_url(
-        url: db_url,
-        dest_dir: output_dir,
-        template: template
-      )
-      generator.generate
+      @generate.call(source, db_url, output_dir, schema, column_type_mappings)
     end
   end
 end

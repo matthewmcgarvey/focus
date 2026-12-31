@@ -13,6 +13,10 @@ targets:
     main: lib/ameba/bin/ameba.cr
   focus:
     main: src/cli.cr
+  focus-pg:
+    main: src/cli-pg.cr
+  focus-sqlite:
+    main: src/cli-sqlite.cr
 
 dependencies:
   cling:

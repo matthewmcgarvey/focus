@@ -156,35 +156,39 @@ database.close
 
 ## Generated table definitions
 
-For an existing schema, the Focus CLI can generate typed table definitions.
+For an existing schema, Focus provides separate PostgreSQL and SQLite CLI
+entry points. Build the one for the driver your application already uses:
 
 ```yaml
 # shard.yml
 
 targets:
-  focus:
-    main: lib/focus/src/cli.cr
+  focus-pg:
+    main: lib/focus/src/cli-pg.cr
 ```
 
 ```sh
 shards install
-shards build focus
+shards build focus-pg
 ```
 
-Generate definitions for SQLite or PostgreSQL:
+Use `lib/focus/src/cli-sqlite.cr` and build `focus-sqlite` for SQLite. Each
+entry point only requires its own database driver. The existing combined
+`src/cli.cr` remains available for development and setups that include both
+drivers.
+
+Generate PostgreSQL definitions:
 
 ```sh
-./bin/focus run --source sqlite \
-  --db "sqlite3://./app.db" \
-  --output ./src/db
-
-./bin/focus run --source postgres \
+./bin/focus-pg run \
   --db "postgres://user:password@localhost:5432/app_db" \
   --schema public \
   --output ./src/db
 ```
 
-The CLI options are `--source` (`sqlite` or `postgres`), `--db` (connection URL), `--output` (destination directory), and `--schema` (PostgreSQL schema; defaults to `public`). Generated definitions reflect the database schema and should be regenerated rather than edited by hand.
+For SQLite, use `./bin/focus-sqlite run --db "sqlite3://./app.db" --output ./src/db`.
+
+The dedicated CLIs infer the source from the binary, so they accept `--db` (connection URL), `--output` (destination directory), and `--schema` (PostgreSQL schema; defaults to `public`); only the combined legacy CLI accepts `--source` (`sqlite` or `postgres`). Generated definitions reflect the database schema and should be regenerated rather than edited by hand.
 
 ## PostGIS
 
@@ -199,22 +203,29 @@ The bundled CLI does not include PostGIS type mappings. To generate tables with 
 
 ```crystal
 require "cling"
-require "focus"
-require "focus/pg"
-require "focus/sqlite"
-require "focus/generator/**"
+require "focus/generator/pg"
 require "focus/pg/extensions/postgis"
 require "focus/cli/main_command"
 require "focus/cli/run_command"
 
 main = Focus::CLI::MainCommand.new
-run_command = Focus::CLI::RunCommand.new
+run_command = Focus::CLI::RunCommand.new("postgres") do |_source, db_url, output_dir, schema, column_type_mappings|
+  dialect = Focus::PG::Dialect.new
+  template = Focus::Generator::Template.dialect(dialect, column_type_mappings)
+  generator = Focus::PG::Generator.from_url(
+    url: db_url,
+    dest_dir: output_dir,
+    template: template,
+    schema: schema
+  )
+  generator.generate
+end
 run_command.column_type_mappings.concat(Focus::PG::PostGIS.column_type_mappings)
 main.add_command(run_command)
 main.execute ARGV
 ```
 
-Set your shard's CLI target to this file and build it with `shards build`; use it with `--source postgres` as usual.
+Set your shard's CLI target to this file and build it with `shards build`. The source is fixed to PostgreSQL, so invoke `run` without `--source`.
 
 ## Development
 
