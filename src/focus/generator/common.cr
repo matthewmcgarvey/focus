@@ -1,0 +1,11 @@
+require "ecr"
+
+require "./common/metadata/column"
+require "./common/metadata/enum"
+require "./common/metadata/table"
+require "./common/metadata/schema"
+require "./common/column_type_mapping"
+require "./common/query_set"
+require "./common/templates/table_template"
+require "./common/templates/enum_template"
+require "./common/template"
